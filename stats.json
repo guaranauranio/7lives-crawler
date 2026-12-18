@@ -1,35 +1,35 @@
 {
-  "geradoEm": "2026-12-18T03:16:56.172Z",
-  "totalPartidas": 70207,
+  "geradoEm": "2026-12-18T03:27:02.280Z",
+  "totalPartidas": 70772,
   "brawlers": [
     {
       "brawler": "DAMIAN",
-      "vitorias": 172,
-      "derrotas": 126,
+      "vitorias": 175,
+      "derrotas": 128,
       "empates": 0,
-      "total": 298,
+      "total": 303,
       "starPlayer": 7,
-      "winrate": 57.7,
+      "winrate": 57.8,
       "starRate": 2.3
     },
     {
       "brawler": "MAISIE",
-      "vitorias": 240,
-      "derrotas": 190,
+      "vitorias": 244,
+      "derrotas": 191,
       "empates": 1,
-      "total": 431,
+      "total": 436,
       "starPlayer": 25,
-      "winrate": 55.7,
-      "starRate": 5.8
+      "winrate": 56,
+      "starRate": 5.7
     },
     {
       "brawler": "OLLIE",
-      "vitorias": 433,
-      "derrotas": 356,
+      "vitorias": 437,
+      "derrotas": 358,
       "empates": 0,
-      "total": 789,
+      "total": 795,
       "starPlayer": 13,
-      "winrate": 54.9,
+      "winrate": 55,
       "starRate": 1.6
     },
     {
@@ -44,12 +44,12 @@
     },
     {
       "brawler": "LARRY & LAWRIE",
-      "vitorias": 495,
-      "derrotas": 414,
+      "vitorias": 501,
+      "derrotas": 417,
       "empates": 5,
-      "total": 914,
-      "starPlayer": 82,
-      "winrate": 54.2,
+      "total": 923,
+      "starPlayer": 83,
+      "winrate": 54.3,
       "starRate": 9
     },
     {
@@ -64,122 +64,122 @@
     },
     {
       "brawler": "DARRYL",
-      "vitorias": 446,
-      "derrotas": 394,
+      "vitorias": 451,
+      "derrotas": 397,
       "empates": 2,
-      "total": 842,
+      "total": 850,
       "starPlayer": 31,
-      "winrate": 53,
-      "starRate": 3.7
+      "winrate": 53.1,
+      "starRate": 3.6
     },
     {
       "brawler": "RUFFS",
-      "vitorias": 768,
-      "derrotas": 683,
+      "vitorias": 776,
+      "derrotas": 685,
       "empates": 8,
-      "total": 1459,
+      "total": 1469,
       "starPlayer": 47,
-      "winrate": 52.6,
+      "winrate": 52.8,
       "starRate": 3.2
     },
     {
       "brawler": "CHARLIE",
-      "vitorias": 485,
-      "derrotas": 436,
+      "vitorias": 497,
+      "derrotas": 442,
       "empates": 2,
-      "total": 923,
-      "starPlayer": 42,
-      "winrate": 52.5,
+      "total": 941,
+      "starPlayer": 43,
+      "winrate": 52.8,
       "starRate": 4.6
     },
     {
-      "brawler": "POCO",
-      "vitorias": 198,
-      "derrotas": 179,
-      "empates": 1,
-      "total": 378,
-      "starPlayer": 8,
-      "winrate": 52.4,
-      "starRate": 2.1
-    },
-    {
       "brawler": "GENE",
-      "vitorias": 1096,
-      "derrotas": 998,
+      "vitorias": 1102,
+      "derrotas": 1004,
       "empates": 0,
-      "total": 2094,
+      "total": 2106,
       "starPlayer": 64,
       "winrate": 52.3,
-      "starRate": 3.1
+      "starRate": 3
+    },
+    {
+      "brawler": "POCO",
+      "vitorias": 199,
+      "derrotas": 181,
+      "empates": 1,
+      "total": 381,
+      "starPlayer": 8,
+      "winrate": 52.2,
+      "starRate": 2.1
     },
     {
       "brawler": "EVE",
-      "vitorias": 405,
-      "derrotas": 369,
+      "vitorias": 407,
+      "derrotas": 370,
       "empates": 4,
-      "total": 778,
+      "total": 781,
       "starPlayer": 16,
       "winrate": 52.1,
-      "starRate": 2.1
+      "starRate": 2
     },
     {
       "brawler": "FINX",
-      "vitorias": 289,
-      "derrotas": 265,
+      "vitorias": 292,
+      "derrotas": 269,
       "empates": 1,
-      "total": 555,
-      "starPlayer": 27,
-      "winrate": 52.1,
-      "starRate": 4.9
+      "total": 562,
+      "starPlayer": 28,
+      "winrate": 52,
+      "starRate": 5
     },
     {
       "brawler": "HANK",
-      "vitorias": 810,
-      "derrotas": 744,
+      "vitorias": 815,
+      "derrotas": 749,
       "empates": 7,
-      "total": 1561,
+      "total": 1571,
       "starPlayer": 141,
       "winrate": 51.9,
       "starRate": 9
     },
     {
       "brawler": "PENNY",
-      "vitorias": 992,
-      "derrotas": 921,
+      "vitorias": 998,
+      "derrotas": 924,
       "empates": 3,
-      "total": 1916,
-      "starPlayer": 101,
+      "total": 1925,
+      "starPlayer": 102,
       "winrate": 51.8,
       "starRate": 5.3
     },
     {
       "brawler": "R-T",
-      "vitorias": 577,
-      "derrotas": 540,
+      "vitorias": 583,
+      "derrotas": 544,
       "empates": 0,
-      "total": 1117,
+      "total": 1127,
       "starPlayer": 31,
       "winrate": 51.7,
       "starRate": 2.8
     },
     {
       "brawler": "BIBI",
-      "vitorias": 865,
-      "derrotas": 810,
+      "vitorias": 867,
+      "derrotas": 812,
       "empates": 4,
-      "total": 1679,
+      "total": 1683,
       "starPlayer": 144,
       "winrate": 51.5,
       "starRate": 8.6
     },
     {
       "brawler": "CHUCK",
-      "vitorias": 2061,
-      "derrotas": 1956,
+      "vitorias": 2089,
+      "derrotas": 1978,
       "empates": 0,
-      "total": 4017,
-      "starPlayer": 504,
-      "winrate": 51.3,
+      "total": 4067,
+      "starPlayer": 508,
+      "winrate": 51.4,
       "starRate": 12.5
     },
     {
@@ -193,604 +193,584 @@
       "starRate": 7
     },
     {
+      "brawler": "TARA",
+      "vitorias": 424,
+      "derrotas": 402,
+      "empates": 2,
+      "total": 828,
+      "starPlayer": 43,
+      "winrate": 51.2,
+      "starRate": 5.2
+    },
+    {
       "brawler": "MR. P",
-      "vitorias": 3473,
-      "derrotas": 3316,
+      "vitorias": 3489,
+      "derrotas": 3325,
       "empates": 8,
-      "total": 6797,
-      "starPlayer": 315,
+      "total": 6822,
+      "starPlayer": 316,
       "winrate": 51.1,
       "starRate": 4.6
     },
     {
       "brawler": "BO",
-      "vitorias": 2405,
-      "derrotas": 2306,
+      "vitorias": 2427,
+      "derrotas": 2318,
       "empates": 2,
-      "total": 4713,
-      "starPlayer": 372,
-      "winrate": 51,
+      "total": 4747,
+      "starPlayer": 374,
+      "winrate": 51.1,
       "starRate": 7.9
     },
     {
-      "brawler": "TARA",
-      "vitorias": 420,
-      "derrotas": 402,
-      "empates": 2,
-      "total": 824,
-      "starPlayer": 43,
-      "winrate": 51,
-      "starRate": 5.2
-    },
-    {
-      "brawler": "GRIFF",
-      "vitorias": 3982,
-      "derrotas": 3803,
-      "empates": 51,
-      "total": 7836,
-      "starPlayer": 395,
-      "winrate": 50.8,
-      "starRate": 5
-    },
-    {
       "brawler": "THUNDER FROGS",
-      "vitorias": 2783,
-      "derrotas": 2677,
+      "vitorias": 2817,
+      "derrotas": 2698,
       "empates": 13,
-      "total": 5473,
-      "starPlayer": 421,
-      "winrate": 50.8,
+      "total": 5528,
+      "starPlayer": 424,
+      "winrate": 51,
       "starRate": 7.7
     },
     {
       "brawler": "NANI",
-      "vitorias": 1650,
-      "derrotas": 1595,
+      "vitorias": 1666,
+      "derrotas": 1604,
       "empates": 2,
-      "total": 3247,
+      "total": 3272,
       "starPlayer": 259,
-      "winrate": 50.8,
-      "starRate": 8
+      "winrate": 50.9,
+      "starRate": 7.9
     },
     {
       "brawler": "SQUEAK",
-      "vitorias": 1550,
-      "derrotas": 1496,
+      "vitorias": 1563,
+      "derrotas": 1507,
       "empates": 5,
-      "total": 3051,
+      "total": 3075,
       "starPlayer": 167,
       "winrate": 50.8,
-      "starRate": 5.5
-    },
-    {
-      "brawler": "CORDELIUS",
-      "vitorias": 616,
-      "derrotas": 590,
-      "empates": 7,
-      "total": 1213,
-      "starPlayer": 55,
-      "winrate": 50.8,
-      "starRate": 4.5
+      "starRate": 5.4
     },
     {
       "brawler": "TICK",
-      "vitorias": 394,
-      "derrotas": 382,
+      "vitorias": 398,
+      "derrotas": 386,
       "empates": 0,
-      "total": 776,
-      "starPlayer": 32,
+      "total": 784,
+      "starPlayer": 33,
       "winrate": 50.8,
-      "starRate": 4.1
+      "starRate": 4.2
     },
     {
-      "brawler": "SPIKE",
-      "vitorias": 6707,
-      "derrotas": 6477,
-      "empates": 74,
-      "total": 13258,
-      "starPlayer": 660,
-      "winrate": 50.6,
+      "brawler": "GRIFF",
+      "vitorias": 4003,
+      "derrotas": 3832,
+      "empates": 53,
+      "total": 7888,
+      "starPlayer": 397,
+      "winrate": 50.7,
       "starRate": 5
     },
     {
       "brawler": "AMBER",
-      "vitorias": 7294,
-      "derrotas": 7085,
-      "empates": 57,
-      "total": 14436,
-      "starPlayer": 833,
-      "winrate": 50.5,
+      "vitorias": 7367,
+      "derrotas": 7141,
+      "empates": 58,
+      "total": 14566,
+      "starPlayer": 838,
+      "winrate": 50.6,
       "starRate": 5.8
     },
     {
+      "brawler": "SPIKE",
+      "vitorias": 6756,
+      "derrotas": 6519,
+      "empates": 76,
+      "total": 13351,
+      "starPlayer": 664,
+      "winrate": 50.6,
+      "starRate": 5
+    },
+    {
+      "brawler": "CORDELIUS",
+      "vitorias": 619,
+      "derrotas": 597,
+      "empates": 7,
+      "total": 1223,
+      "starPlayer": 55,
+      "winrate": 50.6,
+      "starRate": 4.5
+    },
+    {
       "brawler": "JANET",
-      "vitorias": 3546,
-      "derrotas": 3490,
+      "vitorias": 3579,
+      "derrotas": 3516,
       "empates": 5,
-      "total": 7041,
-      "starPlayer": 495,
+      "total": 7100,
+      "starPlayer": 498,
       "winrate": 50.4,
       "starRate": 7
     },
     {
+      "brawler": "SIRIUS",
+      "vitorias": 978,
+      "derrotas": 950,
+      "empates": 11,
+      "total": 1939,
+      "starPlayer": 128,
+      "winrate": 50.4,
+      "starRate": 6.6
+    },
+    {
+      "brawler": "FANG",
+      "vitorias": 407,
+      "derrotas": 401,
+      "empates": 0,
+      "total": 808,
+      "starPlayer": 78,
+      "winrate": 50.4,
+      "starRate": 9.7
+    },
+    {
+      "brawler": "BUSTER",
+      "vitorias": 195,
+      "derrotas": 191,
+      "empates": 1,
+      "total": 387,
+      "starPlayer": 18,
+      "winrate": 50.4,
+      "starRate": 4.7
+    },
+    {
       "brawler": "COLETTE",
-      "vitorias": 4667,
-      "derrotas": 4591,
+      "vitorias": 4699,
+      "derrotas": 4618,
       "empates": 23,
-      "total": 9281,
-      "starPlayer": 820,
+      "total": 9340,
+      "starPlayer": 824,
       "winrate": 50.3,
       "starRate": 8.8
     },
     {
-      "brawler": "NORI",
-      "vitorias": 3602,
-      "derrotas": 3535,
-      "empates": 20,
-      "total": 7157,
-      "starPlayer": 748,
+      "brawler": "ANGELO",
+      "vitorias": 3261,
+      "derrotas": 3205,
+      "empates": 12,
+      "total": 6478,
+      "starPlayer": 366,
       "winrate": 50.3,
-      "starRate": 10.5
+      "starRate": 5.6
     },
     {
       "brawler": "MINA",
-      "vitorias": 3086,
-      "derrotas": 3037,
+      "vitorias": 3105,
+      "derrotas": 3067,
       "empates": 7,
-      "total": 6130,
-      "starPlayer": 289,
+      "total": 6179,
+      "starPlayer": 293,
       "winrate": 50.3,
       "starRate": 4.7
     },
     {
-      "brawler": "SIRIUS",
-      "vitorias": 965,
-      "derrotas": 944,
-      "empates": 11,
-      "total": 1920,
-      "starPlayer": 127,
-      "winrate": 50.3,
-      "starRate": 6.6
-    },
-    {
-      "brawler": "JUJU",
-      "vitorias": 771,
-      "derrotas": 754,
-      "empates": 7,
-      "total": 1532,
-      "starPlayer": 82,
-      "winrate": 50.3,
-      "starRate": 5.4
-    },
-    {
-      "brawler": "BONNIE",
-      "vitorias": 219,
-      "derrotas": 216,
-      "empates": 0,
-      "total": 435,
-      "starPlayer": 42,
-      "winrate": 50.3,
-      "starRate": 9.7
-    },
-    {
-      "brawler": "ANGELO",
-      "vitorias": 3239,
-      "derrotas": 3196,
-      "empates": 12,
-      "total": 6447,
-      "starPlayer": 363,
+      "brawler": "STU",
+      "vitorias": 3717,
+      "derrotas": 3640,
+      "empates": 43,
+      "total": 7400,
+      "starPlayer": 331,
       "winrate": 50.2,
-      "starRate": 5.6
+      "starRate": 4.5
+    },
+    {
+      "brawler": "NORI",
+      "vitorias": 3635,
+      "derrotas": 3580,
+      "empates": 20,
+      "total": 7235,
+      "starPlayer": 760,
+      "winrate": 50.2,
+      "starRate": 10.5
     },
     {
       "brawler": "OTIS",
-      "vitorias": 1616,
-      "derrotas": 1587,
+      "vitorias": 1632,
+      "derrotas": 1600,
       "empates": 17,
-      "total": 3220,
-      "starPlayer": 174,
+      "total": 3249,
+      "starPlayer": 176,
       "winrate": 50.2,
       "starRate": 5.4
     },
     {
-      "brawler": "FANG",
-      "vitorias": 405,
-      "derrotas": 401,
-      "empates": 0,
-      "total": 806,
-      "starPlayer": 78,
+      "brawler": "JUJU",
+      "vitorias": 775,
+      "derrotas": 762,
+      "empates": 7,
+      "total": 1544,
+      "starPlayer": 82,
       "winrate": 50.2,
-      "starRate": 9.7
-    },
-    {
-      "brawler": "SURGE",
-      "vitorias": 10987,
-      "derrotas": 10886,
-      "empates": 79,
-      "total": 21952,
-      "starPlayer": 1723,
-      "winrate": 50.1,
-      "starRate": 7.8
+      "starRate": 5.3
     },
     {
       "brawler": "PIPER",
-      "vitorias": 5435,
-      "derrotas": 5413,
+      "vitorias": 5477,
+      "derrotas": 5460,
       "empates": 6,
-      "total": 10854,
-      "starPlayer": 867,
+      "total": 10943,
+      "starPlayer": 875,
       "winrate": 50.1,
       "starRate": 8
     },
     {
-      "brawler": "STU",
-      "vitorias": 3671,
-      "derrotas": 3610,
-      "empates": 41,
-      "total": 7322,
-      "starPlayer": 325,
+      "brawler": "LEON",
+      "vitorias": 639,
+      "derrotas": 636,
+      "empates": 1,
+      "total": 1276,
+      "starPlayer": 58,
       "winrate": 50.1,
-      "starRate": 4.4
+      "starRate": 4.5
     },
     {
-      "brawler": "CLANCY",
-      "vitorias": 928,
-      "derrotas": 922,
-      "empates": 3,
-      "total": 1853,
-      "starPlayer": 128,
-      "winrate": 50.1,
-      "starRate": 6.9
-    },
-    {
-      "brawler": "BARLEY",
-      "vitorias": 844,
-      "derrotas": 825,
-      "empates": 14,
-      "total": 1683,
-      "starPlayer": 148,
-      "winrate": 50.1,
-      "starRate": 8.8
+      "brawler": "SURGE",
+      "vitorias": 11058,
+      "derrotas": 10962,
+      "empates": 80,
+      "total": 22100,
+      "starPlayer": 1733,
+      "winrate": 50,
+      "starRate": 7.8
     },
     {
       "brawler": "COLT",
-      "vitorias": 6856,
-      "derrotas": 6823,
-      "empates": 41,
-      "total": 13720,
-      "starPlayer": 1159,
+      "vitorias": 6914,
+      "derrotas": 6875,
+      "empates": 42,
+      "total": 13831,
+      "starPlayer": 1168,
       "winrate": 50,
       "starRate": 8.4
     },
     {
       "brawler": "MAX",
-      "vitorias": 1622,
-      "derrotas": 1613,
+      "vitorias": 1639,
+      "derrotas": 1635,
       "empates": 6,
-      "total": 3241,
-      "starPlayer": 54,
+      "total": 3280,
+      "starPlayer": 55,
       "winrate": 50,
       "starRate": 1.7
     },
     {
-      "brawler": "LEON",
-      "vitorias": 637,
-      "derrotas": 635,
-      "empates": 1,
-      "total": 1273,
-      "starPlayer": 58,
+      "brawler": "CLANCY",
+      "vitorias": 932,
+      "derrotas": 929,
+      "empates": 3,
+      "total": 1864,
+      "starPlayer": 128,
       "winrate": 50,
-      "starRate": 4.6
+      "starRate": 6.9
     },
     {
-      "brawler": "BUSTER",
-      "vitorias": 190,
-      "derrotas": 189,
-      "empates": 1,
-      "total": 380,
-      "starPlayer": 18,
+      "brawler": "BARLEY",
+      "vitorias": 852,
+      "derrotas": 838,
+      "empates": 14,
+      "total": 1704,
+      "starPlayer": 149,
       "winrate": 50,
-      "starRate": 4.7
+      "starRate": 8.7
+    },
+    {
+      "brawler": "KENJI",
+      "vitorias": 691,
+      "derrotas": 688,
+      "empates": 4,
+      "total": 1383,
+      "starPlayer": 84,
+      "winrate": 50,
+      "starRate": 6.1
     },
     {
       "brawler": "BROCK",
-      "vitorias": 9321,
-      "derrotas": 9347,
+      "vitorias": 9380,
+      "derrotas": 9416,
       "empates": 13,
-      "total": 18681,
-      "starPlayer": 1471,
+      "total": 18809,
+      "starPlayer": 1480,
       "winrate": 49.9,
       "starRate": 7.9
     },
     {
       "brawler": "MELODIE",
-      "vitorias": 6336,
-      "derrotas": 6335,
+      "vitorias": 6401,
+      "derrotas": 6391,
       "empates": 25,
-      "total": 12696,
-      "starPlayer": 1148,
+      "total": 12817,
+      "starPlayer": 1159,
       "winrate": 49.9,
       "starRate": 9
     },
     {
       "brawler": "PIERCE",
-      "vitorias": 3749,
-      "derrotas": 3762,
+      "vitorias": 3782,
+      "derrotas": 3791,
       "empates": 9,
-      "total": 7520,
-      "starPlayer": 938,
+      "total": 7582,
+      "starPlayer": 949,
       "winrate": 49.9,
       "starRate": 12.5
     },
     {
-      "brawler": "CARL",
-      "vitorias": 1711,
-      "derrotas": 1703,
-      "empates": 14,
-      "total": 3428,
-      "starPlayer": 276,
-      "winrate": 49.9,
-      "starRate": 8.1
-    },
-    {
-      "brawler": "KENJI",
-      "vitorias": 689,
-      "derrotas": 688,
-      "empates": 4,
-      "total": 1381,
-      "starPlayer": 84,
-      "winrate": 49.9,
-      "starRate": 6.1
-    },
-    {
-      "brawler": "DYNAMIKE",
-      "vitorias": 446,
-      "derrotas": 444,
-      "empates": 4,
-      "total": 894,
-      "starPlayer": 60,
-      "winrate": 49.9,
-      "starRate": 6.7
-    },
-    {
-      "brawler": "RICO",
-      "vitorias": 6710,
-      "derrotas": 6703,
-      "empates": 71,
-      "total": 13484,
-      "starPlayer": 926,
-      "winrate": 49.8,
-      "starRate": 6.9
-    },
-    {
       "brawler": "EMZ",
-      "vitorias": 3416,
-      "derrotas": 3389,
+      "vitorias": 3451,
+      "derrotas": 3419,
       "empates": 48,
-      "total": 6853,
-      "starPlayer": 384,
-      "winrate": 49.8,
+      "total": 6918,
+      "starPlayer": 388,
+      "winrate": 49.9,
       "starRate": 5.6
     },
     {
       "brawler": "ALLI",
-      "vitorias": 2084,
-      "derrotas": 2090,
+      "vitorias": 2105,
+      "derrotas": 2105,
       "empates": 11,
-      "total": 4185,
-      "starPlayer": 285,
-      "winrate": 49.8,
+      "total": 4221,
+      "starPlayer": 288,
+      "winrate": 49.9,
       "starRate": 6.8
     },
     {
+      "brawler": "DYNAMIKE",
+      "vitorias": 452,
+      "derrotas": 449,
+      "empates": 4,
+      "total": 905,
+      "starPlayer": 60,
+      "winrate": 49.9,
+      "starRate": 6.6
+    },
+    {
+      "brawler": "CARL",
+      "vitorias": 1715,
+      "derrotas": 1716,
+      "empates": 14,
+      "total": 3445,
+      "starPlayer": 278,
+      "winrate": 49.8,
+      "starRate": 8.1
+    },
+    {
       "brawler": "SPROUT",
-      "vitorias": 1419,
-      "derrotas": 1426,
+      "vitorias": 1428,
+      "derrotas": 1439,
       "empates": 3,
-      "total": 2848,
-      "starPlayer": 216,
+      "total": 2870,
+      "starPlayer": 217,
       "winrate": 49.8,
       "starRate": 7.6
     },
     {
-      "brawler": "BEA",
-      "vitorias": 1558,
-      "derrotas": 1571,
-      "empates": 6,
-      "total": 3135,
-      "starPlayer": 528,
-      "winrate": 49.7,
-      "starRate": 16.8
-    },
-    {
-      "brawler": "PAM",
-      "vitorias": 625,
-      "derrotas": 630,
-      "empates": 2,
-      "total": 1257,
-      "starPlayer": 41,
-      "winrate": 49.7,
-      "starRate": 3.3
-    },
-    {
       "brawler": "SHELLY",
-      "vitorias": 309,
+      "vitorias": 311,
       "derrotas": 311,
       "empates": 2,
-      "total": 622,
+      "total": 624,
       "starPlayer": 58,
-      "winrate": 49.7,
+      "winrate": 49.8,
       "starRate": 9.3
     },
     {
-      "brawler": "KAZE",
-      "vitorias": 1265,
-      "derrotas": 1277,
-      "empates": 6,
-      "total": 2548,
-      "starPlayer": 152,
-      "winrate": 49.6,
-      "starRate": 6
+      "brawler": "RICO",
+      "vitorias": 6746,
+      "derrotas": 6758,
+      "empates": 71,
+      "total": 13575,
+      "starPlayer": 932,
+      "winrate": 49.7,
+      "starRate": 6.9
     },
     {
-      "brawler": "BYRON",
-      "vitorias": 1504,
-      "derrotas": 1534,
-      "empates": 2,
-      "total": 3040,
-      "starPlayer": 179,
-      "winrate": 49.5,
+      "brawler": "KAZE",
+      "vitorias": 1279,
+      "derrotas": 1286,
+      "empates": 6,
+      "total": 2571,
+      "starPlayer": 152,
+      "winrate": 49.7,
       "starRate": 5.9
     },
     {
       "brawler": "DOUG",
-      "vitorias": 735,
-      "derrotas": 749,
+      "vitorias": 750,
+      "derrotas": 759,
       "empates": 1,
-      "total": 1485,
-      "starPlayer": 74,
-      "winrate": 49.5,
+      "total": 1510,
+      "starPlayer": 75,
+      "winrate": 49.7,
       "starRate": 5
     },
     {
-      "brawler": "ROSA",
-      "vitorias": 351,
-      "derrotas": 357,
-      "empates": 1,
-      "total": 709,
-      "starPlayer": 49,
+      "brawler": "BONNIE",
+      "vitorias": 219,
+      "derrotas": 222,
+      "empates": 0,
+      "total": 441,
+      "starPlayer": 43,
+      "winrate": 49.7,
+      "starRate": 9.8
+    },
+    {
+      "brawler": "BEA",
+      "vitorias": 1565,
+      "derrotas": 1587,
+      "empates": 6,
+      "total": 3158,
+      "starPlayer": 534,
+      "winrate": 49.6,
+      "starRate": 16.9
+    },
+    {
+      "brawler": "PAM",
+      "vitorias": 625,
+      "derrotas": 634,
+      "empates": 2,
+      "total": 1261,
+      "starPlayer": 42,
+      "winrate": 49.6,
+      "starRate": 3.3
+    },
+    {
+      "brawler": "CHESTER",
+      "vitorias": 5548,
+      "derrotas": 5622,
+      "empates": 46,
+      "total": 11216,
+      "starPlayer": 628,
       "winrate": 49.5,
-      "starRate": 6.9
+      "starRate": 5.6
+    },
+    {
+      "brawler": "BYRON",
+      "vitorias": 1516,
+      "derrotas": 1545,
+      "empates": 2,
+      "total": 3063,
+      "starPlayer": 182,
+      "winrate": 49.5,
+      "starRate": 5.9
+    },
+    {
+      "brawler": "CROW",
+      "vitorias": 275,
+      "derrotas": 278,
+      "empates": 2,
+      "total": 555,
+      "starPlayer": 20,
+      "winrate": 49.5,
+      "starRate": 3.6
     },
     {
       "brawler": "LOU",
-      "vitorias": 6076,
-      "derrotas": 6173,
+      "vitorias": 6121,
+      "derrotas": 6233,
       "empates": 42,
-      "total": 12291,
-      "starPlayer": 272,
+      "total": 12396,
+      "starPlayer": 278,
       "winrate": 49.4,
       "starRate": 2.2
     },
     {
-      "brawler": "CHESTER",
-      "vitorias": 5497,
-      "derrotas": 5575,
-      "empates": 46,
-      "total": 11118,
-      "starPlayer": 623,
+      "brawler": "GIGI",
+      "vitorias": 1032,
+      "derrotas": 1052,
+      "empates": 6,
+      "total": 2090,
+      "starPlayer": 143,
       "winrate": 49.4,
-      "starRate": 5.6
+      "starRate": 6.8
     },
     {
-      "brawler": "CROW",
-      "vitorias": 273,
-      "derrotas": 278,
-      "empates": 2,
-      "total": 553,
-      "starPlayer": 20,
+      "brawler": "ROSA",
+      "vitorias": 353,
+      "derrotas": 360,
+      "empates": 1,
+      "total": 714,
+      "starPlayer": 50,
       "winrate": 49.4,
-      "starRate": 3.6
+      "starRate": 7
     },
     {
       "brawler": "VINCE",
-      "vitorias": 7442,
-      "derrotas": 7616,
+      "vitorias": 7495,
+      "derrotas": 7684,
       "empates": 39,
-      "total": 15097,
-      "starPlayer": 1449,
+      "total": 15218,
+      "starPlayer": 1463,
       "winrate": 49.3,
       "starRate": 9.6
     },
     {
-      "brawler": "EDGAR",
-      "vitorias": 6151,
-      "derrotas": 6313,
-      "empates": 22,
-      "total": 12486,
-      "starPlayer": 1107,
-      "winrate": 49.3,
-      "starRate": 8.9
-    },
-    {
-      "brawler": "NAJIA",
-      "vitorias": 2786,
-      "derrotas": 2867,
-      "empates": 3,
-      "total": 5656,
-      "starPlayer": 215,
-      "winrate": 49.3,
-      "starRate": 3.8
-    },
-    {
       "brawler": "BELLE",
-      "vitorias": 1634,
-      "derrotas": 1679,
+      "vitorias": 1650,
+      "derrotas": 1693,
       "empates": 4,
-      "total": 3317,
-      "starPlayer": 217,
+      "total": 3347,
+      "starPlayer": 220,
       "winrate": 49.3,
-      "starRate": 6.5
+      "starRate": 6.6
     },
     {
-      "brawler": "MICO",
-      "vitorias": 976,
-      "derrotas": 1003,
-      "empates": 1,
-      "total": 1980,
-      "starPlayer": 224,
+      "brawler": "BUZZ",
+      "vitorias": 744,
+      "derrotas": 760,
+      "empates": 5,
+      "total": 1509,
+      "starPlayer": 80,
       "winrate": 49.3,
-      "starRate": 11.3
+      "starRate": 5.3
     },
     {
       "brawler": "MORTIS",
-      "vitorias": 7069,
-      "derrotas": 7291,
+      "vitorias": 7122,
+      "derrotas": 7346,
       "empates": 18,
-      "total": 14378,
-      "starPlayer": 1220,
+      "total": 14486,
+      "starPlayer": 1228,
       "winrate": 49.2,
       "starRate": 8.5
     },
     {
-      "brawler": "PEARL",
-      "vitorias": 1953,
-      "derrotas": 2014,
-      "empates": 1,
-      "total": 3968,
-      "starPlayer": 301,
+      "brawler": "EDGAR",
+      "vitorias": 6193,
+      "derrotas": 6364,
+      "empates": 22,
+      "total": 12579,
+      "starPlayer": 1117,
       "winrate": 49.2,
-      "starRate": 7.6
+      "starRate": 8.9
     },
     {
-      "brawler": "GIGI",
-      "vitorias": 1020,
-      "derrotas": 1047,
-      "empates": 6,
-      "total": 2073,
-      "starPlayer": 142,
+      "brawler": "NAJIA",
+      "vitorias": 2809,
+      "derrotas": 2903,
+      "empates": 3,
+      "total": 5715,
+      "starPlayer": 215,
       "winrate": 49.2,
-      "starRate": 6.8
+      "starRate": 3.8
     },
     {
-      "brawler": "BULL",
-      "vitorias": 986,
-      "derrotas": 1012,
-      "empates": 8,
-      "total": 2006,
-      "starPlayer": 158,
+      "brawler": "LUMI",
+      "vitorias": 754,
+      "derrotas": 767,
+      "empates": 12,
+      "total": 1533,
+      "starPlayer": 88,
       "winrate": 49.2,
-      "starRate": 7.9
-    },
-    {
-      "brawler": "BUZZ",
-      "vitorias": 736,
-      "derrotas": 755,
-      "empates": 5,
-      "total": 1496,
-      "starPlayer": 80,
-      "winrate": 49.2,
-      "starRate": 5.3
+      "starRate": 5.7
     },
     {
       "brawler": "JAE-YONG",
@@ -803,134 +783,174 @@
       "starRate": 7
     },
     {
-      "brawler": "LUMI",
-      "vitorias": 746,
-      "derrotas": 762,
-      "empates": 11,
-      "total": 1519,
-      "starPlayer": 87,
+      "brawler": "PEARL",
+      "vitorias": 1969,
+      "derrotas": 2040,
+      "empates": 1,
+      "total": 4010,
+      "starPlayer": 305,
       "winrate": 49.1,
-      "starRate": 5.7
+      "starRate": 7.6
+    },
+    {
+      "brawler": "MICO",
+      "vitorias": 976,
+      "derrotas": 1009,
+      "empates": 1,
+      "total": 1986,
+      "starPlayer": 225,
+      "winrate": 49.1,
+      "starRate": 11.3
     },
     {
       "brawler": "MANDY",
-      "vitorias": 5690,
-      "derrotas": 5902,
+      "vitorias": 5747,
+      "derrotas": 5963,
       "empates": 15,
-      "total": 11607,
-      "starPlayer": 1385,
+      "total": 11725,
+      "starPlayer": 1401,
       "winrate": 49,
       "starRate": 11.9
     },
     {
       "brawler": "8-BIT",
-      "vitorias": 2452,
-      "derrotas": 2545,
+      "vitorias": 2476,
+      "derrotas": 2562,
       "empates": 11,
-      "total": 5008,
-      "starPlayer": 516,
+      "total": 5049,
+      "starPlayer": 519,
       "winrate": 49,
       "starRate": 10.3
     },
     {
+      "brawler": "BULL",
+      "vitorias": 992,
+      "derrotas": 1023,
+      "empates": 8,
+      "total": 2023,
+      "starPlayer": 160,
+      "winrate": 49,
+      "starRate": 7.9
+    },
+    {
       "brawler": "GRAY",
-      "vitorias": 4058,
-      "derrotas": 4248,
+      "vitorias": 4106,
+      "derrotas": 4296,
       "empates": 7,
-      "total": 8313,
-      "starPlayer": 405,
+      "total": 8409,
+      "starPlayer": 409,
       "winrate": 48.8,
       "starRate": 4.9
     },
     {
-      "brawler": "MOE",
-      "vitorias": 843,
-      "derrotas": 870,
-      "empates": 16,
-      "total": 1729,
-      "starPlayer": 127,
+      "brawler": "KIT",
+      "vitorias": 372,
+      "derrotas": 389,
+      "empates": 2,
+      "total": 763,
+      "starPlayer": 22,
       "winrate": 48.8,
-      "starRate": 7.3
-    },
-    {
-      "brawler": "BOLT",
-      "vitorias": 555,
-      "derrotas": 582,
-      "empates": 1,
-      "total": 1138,
-      "starPlayer": 90,
-      "winrate": 48.8,
-      "starRate": 7.9
+      "starRate": 2.9
     },
     {
       "brawler": "GALE",
-      "vitorias": 1990,
-      "derrotas": 2076,
-      "empates": 23,
-      "total": 4089,
-      "starPlayer": 170,
+      "vitorias": 2012,
+      "derrotas": 2093,
+      "empates": 24,
+      "total": 4129,
+      "starPlayer": 172,
       "winrate": 48.7,
       "starRate": 4.2
     },
     {
-      "brawler": "STARR NOVA",
-      "vitorias": 1957,
-      "derrotas": 2048,
-      "empates": 12,
-      "total": 4017,
-      "starPlayer": 317,
+      "brawler": "BOLT",
+      "vitorias": 563,
+      "derrotas": 592,
+      "empates": 1,
+      "total": 1156,
+      "starPlayer": 91,
       "winrate": 48.7,
       "starRate": 7.9
     },
     {
-      "brawler": "ZIGGY",
-      "vitorias": 222,
-      "derrotas": 231,
-      "empates": 3,
-      "total": 456,
-      "starPlayer": 38,
-      "winrate": 48.7,
-      "starRate": 8.3
-    },
-    {
       "brawler": "GUS",
-      "vitorias": 3222,
-      "derrotas": 3398,
+      "vitorias": 3239,
+      "derrotas": 3421,
       "empates": 3,
-      "total": 6623,
-      "starPlayer": 303,
+      "total": 6663,
+      "starPlayer": 305,
       "winrate": 48.6,
       "starRate": 4.6
     },
     {
+      "brawler": "STARR NOVA",
+      "vitorias": 1973,
+      "derrotas": 2073,
+      "empates": 12,
+      "total": 4058,
+      "starPlayer": 322,
+      "winrate": 48.6,
+      "starRate": 7.9
+    },
+    {
+      "brawler": "ZIGGY",
+      "vitorias": 223,
+      "derrotas": 233,
+      "empates": 3,
+      "total": 459,
+      "starPlayer": 38,
+      "winrate": 48.6,
+      "starRate": 8.3
+    },
+    {
+      "brawler": "MOE",
+      "vitorias": 844,
+      "derrotas": 880,
+      "empates": 16,
+      "total": 1740,
+      "starPlayer": 128,
+      "winrate": 48.5,
+      "starRate": 7.4
+    },
+    {
       "brawler": "WILLOW",
-      "vitorias": 833,
-      "derrotas": 861,
-      "empates": 22,
-      "total": 1716,
+      "vitorias": 839,
+      "derrotas": 869,
+      "empates": 23,
+      "total": 1731,
       "starPlayer": 88,
       "winrate": 48.5,
       "starRate": 5.1
     },
     {
+      "brawler": "LOLA",
+      "vitorias": 107,
+      "derrotas": 114,
+      "empates": 0,
+      "total": 221,
+      "starPlayer": 4,
+      "winrate": 48.4,
+      "starRate": 1.8
+    },
+    {
       "brawler": "MEEPLE",
-      "vitorias": 700,
-      "derrotas": 735,
+      "vitorias": 706,
+      "derrotas": 748,
       "empates": 7,
-      "total": 1442,
-      "starPlayer": 57,
-      "winrate": 48.5,
+      "total": 1461,
+      "starPlayer": 58,
+      "winrate": 48.3,
       "starRate": 4
     },
     {
-      "brawler": "KIT",
-      "vitorias": 366,
-      "derrotas": 387,
-      "empates": 2,
-      "total": 755,
-      "starPlayer": 22,
-      "winrate": 48.5,
-      "starRate": 2.9
+      "brawler": "MEG",
+      "vitorias": 111,
+      "derrotas": 113,
+      "empates": 6,
+      "total": 230,
+      "starPlayer": 7,
+      "winrate": 48.3,
+      "starRate": 3
     },
     {
       "brawler": "JACKY",
@@ -944,143 +964,123 @@
     },
     {
       "brawler": "SHADE",
-      "vitorias": 441,
-      "derrotas": 472,
+      "vitorias": 443,
+      "derrotas": 475,
       "empates": 2,
-      "total": 915,
+      "total": 920,
       "starPlayer": 30,
       "winrate": 48.2,
       "starRate": 3.3
     },
     {
-      "brawler": "MEG",
-      "vitorias": 109,
-      "derrotas": 111,
-      "empates": 6,
-      "total": 226,
-      "starPlayer": 7,
-      "winrate": 48.2,
-      "starRate": 3.1
-    },
-    {
-      "brawler": "LOLA",
-      "vitorias": 105,
-      "derrotas": 114,
-      "empates": 0,
-      "total": 219,
-      "starPlayer": 4,
+      "brawler": "GLOWY",
+      "vitorias": 449,
+      "derrotas": 487,
+      "empates": 2,
+      "total": 938,
+      "starPlayer": 18,
       "winrate": 47.9,
-      "starRate": 1.8
+      "starRate": 1.9
     },
     {
       "brawler": "EL PRIMO",
-      "vitorias": 1032,
-      "derrotas": 1122,
+      "vitorias": 1041,
+      "derrotas": 1132,
       "empates": 4,
-      "total": 2158,
-      "starPlayer": 139,
+      "total": 2177,
+      "starPlayer": 140,
       "winrate": 47.8,
       "starRate": 6.4
     },
     {
-      "brawler": "GLOWY",
-      "vitorias": 445,
-      "derrotas": 484,
+      "brawler": "DRACO",
+      "vitorias": 491,
+      "derrotas": 536,
+      "empates": 3,
+      "total": 1030,
+      "starPlayer": 48,
+      "winrate": 47.7,
+      "starRate": 4.7
+    },
+    {
+      "brawler": "JESSIE",
+      "vitorias": 212,
+      "derrotas": 231,
       "empates": 2,
-      "total": 931,
-      "starPlayer": 18,
-      "winrate": 47.8,
-      "starRate": 1.9
+      "total": 445,
+      "starPlayer": 29,
+      "winrate": 47.6,
+      "starRate": 6.5
     },
     {
       "brawler": "SANDY",
       "vitorias": 683,
-      "derrotas": 758,
+      "derrotas": 762,
       "empates": 1,
-      "total": 1442,
+      "total": 1446,
       "starPlayer": 62,
-      "winrate": 47.4,
+      "winrate": 47.2,
       "starRate": 4.3
     },
     {
-      "brawler": "DRACO",
-      "vitorias": 484,
-      "derrotas": 534,
-      "empates": 3,
-      "total": 1021,
-      "starPlayer": 47,
-      "winrate": 47.4,
-      "starRate": 4.6
-    },
-    {
-      "brawler": "JESSIE",
-      "vitorias": 210,
-      "derrotas": 231,
-      "empates": 2,
-      "total": 443,
-      "starPlayer": 28,
-      "winrate": 47.4,
-      "starRate": 6.3
-    },
-    {
       "brawler": "NITA",
-      "vitorias": 347,
-      "derrotas": 388,
+      "vitorias": 348,
+      "derrotas": 390,
       "empates": 0,
-      "total": 735,
+      "total": 738,
       "starPlayer": 32,
       "winrate": 47.2,
-      "starRate": 4.4
+      "starRate": 4.3
     },
     {
       "brawler": "BERRY",
-      "vitorias": 605,
-      "derrotas": 679,
+      "vitorias": 609,
+      "derrotas": 681,
       "empates": 3,
-      "total": 1287,
-      "starPlayer": 47,
-      "winrate": 47,
+      "total": 1293,
+      "starPlayer": 48,
+      "winrate": 47.1,
       "starRate": 3.7
     },
     {
-      "brawler": "FRANK",
-      "vitorias": 211,
-      "derrotas": 237,
-      "empates": 2,
-      "total": 450,
-      "starPlayer": 30,
-      "winrate": 46.9,
-      "starRate": 6.7
-    },
-    {
       "brawler": "ASH",
-      "vitorias": 676,
-      "derrotas": 764,
+      "vitorias": 677,
+      "derrotas": 768,
       "empates": 6,
-      "total": 1446,
-      "starPlayer": 115,
+      "total": 1451,
+      "starPlayer": 116,
       "winrate": 46.7,
       "starRate": 8
     },
     {
-      "brawler": "COSMO",
-      "vitorias": 350,
-      "derrotas": 403,
-      "empates": 1,
-      "total": 754,
-      "starPlayer": 49,
-      "winrate": 46.4,
-      "starRate": 6.5
+      "brawler": "FRANK",
+      "vitorias": 211,
+      "derrotas": 239,
+      "empates": 2,
+      "total": 452,
+      "starPlayer": 30,
+      "winrate": 46.7,
+      "starRate": 6.6
     },
     {
       "brawler": "TRUNK",
-      "vitorias": 165,
-      "derrotas": 191,
+      "vitorias": 168,
+      "derrotas": 193,
       "empates": 0,
-      "total": 356,
+      "total": 361,
       "starPlayer": 27,
+      "winrate": 46.5,
+      "starRate": 7.5
+    },
+    {
+      "brawler": "COSMO",
+      "vitorias": 350,
+      "derrotas": 405,
+      "empates": 1,
+      "total": 756,
+      "starPlayer": 49,
       "winrate": 46.3,
-      "starRate": 7.6
+      "starRate": 6.5
     },
     {
       "brawler": "WENDY",
@@ -1108,6 +1108,54 @@
     },
     {
       "trio": [
+        "HANK",
+        "LARRY & LAWRIE",
+        "SURGE"
+      ],
+      "chave": "HANK + LARRY & LAWRIE + SURGE",
+      "vitorias": 16,
+      "derrotas": 0,
+      "total": 16,
+      "winrate": 100
+    },
+    {
+      "trio": [
+        "AMBER",
+        "ANGELO",
+        "MORTIS"
+      ],
+      "chave": "AMBER + ANGELO + MORTIS",
+      "vitorias": 16,
+      "derrotas": 0,
+      "total": 16,
+      "winrate": 100
+    },
+    {
+      "trio": [
+        "BOLT",
+        "JANET",
+        "VINCE"
+      ],
+      "chave": "BOLT + JANET + VINCE",
+      "vitorias": 16,
+      "derrotas": 0,
+      "total": 16,
+      "winrate": 100
+    },
+    {
+      "trio": [
+        "CHARLIE",
+        "MANDY",
+        "NAJIA"
+      ],
+      "chave": "CHARLIE + MANDY + NAJIA",
+      "vitorias": 16,
+      "derrotas": 0,
+      "total": 16,
+      "winrate": 100
+    },
+    {
+      "trio": [
         "GRIFF",
         "PIERCE",
         "SPIKE"
@@ -1120,62 +1168,14 @@
     },
     {
       "trio": [
-        "HANK",
-        "LARRY & LAWRIE",
-        "SURGE"
-      ],
-      "chave": "HANK + LARRY & LAWRIE + SURGE",
-      "vitorias": 14,
-      "derrotas": 0,
-      "total": 14,
-      "winrate": 100
-    },
-    {
-      "trio": [
-        "AMBER",
-        "ANGELO",
-        "MORTIS"
-      ],
-      "chave": "AMBER + ANGELO + MORTIS",
-      "vitorias": 14,
-      "derrotas": 0,
-      "total": 14,
-      "winrate": 100
-    },
-    {
-      "trio": [
-        "BOLT",
-        "JANET",
-        "VINCE"
-      ],
-      "chave": "BOLT + JANET + VINCE",
-      "vitorias": 14,
-      "derrotas": 0,
-      "total": 14,
-      "winrate": 100
-    },
-    {
-      "trio": [
-        "CHARLIE",
-        "MANDY",
-        "NAJIA"
-      ],
-      "chave": "CHARLIE + MANDY + NAJIA",
-      "vitorias": 14,
-      "derrotas": 0,
-      "total": 14,
-      "winrate": 100
-    },
-    {
-      "trio": [
         "JANET",
         "SIRIUS",
         "THUNDER FROGS"
       ],
       "chave": "JANET + SIRIUS + THUNDER FROGS",
-      "vitorias": 14,
+      "vitorias": 16,
       "derrotas": 0,
-      "total": 14,
+      "total": 16,
       "winrate": 100
     },
     {
@@ -1185,9 +1185,9 @@
         "SURGE"
       ],
       "chave": "BO + RUFFS + SURGE",
-      "vitorias": 14,
+      "vitorias": 16,
       "derrotas": 0,
-      "total": 14,
+      "total": 16,
       "winrate": 100
     },
     {
@@ -1197,6 +1197,42 @@
         "TARA"
       ],
       "chave": "ALLI + SURGE + TARA",
+      "vitorias": 16,
+      "derrotas": 0,
+      "total": 16,
+      "winrate": 100
+    },
+    {
+      "trio": [
+        "BROCK",
+        "SIRIUS",
+        "STARR NOVA"
+      ],
+      "chave": "BROCK + SIRIUS + STARR NOVA",
+      "vitorias": 14,
+      "derrotas": 0,
+      "total": 14,
+      "winrate": 100
+    },
+    {
+      "trio": [
+        "JANET",
+        "MORTIS",
+        "TRUNK"
+      ],
+      "chave": "JANET + MORTIS + TRUNK",
+      "vitorias": 14,
+      "derrotas": 0,
+      "total": 14,
+      "winrate": 100
+    },
+    {
+      "trio": [
+        "AMBER",
+        "LUMI",
+        "SPIKE"
+      ],
+      "chave": "AMBER + LUMI + SPIKE",
       "vitorias": 14,
       "derrotas": 0,
       "total": 14,
@@ -1216,11 +1252,23 @@
     },
     {
       "trio": [
-        "BROCK",
-        "SIRIUS",
-        "STARR NOVA"
+        "KENJI",
+        "NORI",
+        "STU"
       ],
-      "chave": "BROCK + SIRIUS + STARR NOVA",
+      "chave": "KENJI + NORI + STU",
+      "vitorias": 12,
+      "derrotas": 0,
+      "total": 12,
+      "winrate": 100
+    },
+    {
+      "trio": [
+        "ALLI",
+        "OTIS",
+        "THUNDER FROGS"
+      ],
+      "chave": "ALLI + OTIS + THUNDER FROGS",
       "vitorias": 12,
       "derrotas": 0,
       "total": 12,
@@ -1240,18 +1288,6 @@
     },
     {
       "trio": [
-        "JANET",
-        "MORTIS",
-        "TRUNK"
-      ],
-      "chave": "JANET + MORTIS + TRUNK",
-      "vitorias": 12,
-      "derrotas": 0,
-      "total": 12,
-      "winrate": 100
-    },
-    {
-      "trio": [
         "CHESTER",
         "MR. P",
         "VINCE"
@@ -1264,11 +1300,11 @@
     },
     {
       "trio": [
-        "AMBER",
-        "LUMI",
-        "SPIKE"
+        "ALLI",
+        "GUS",
+        "JANET"
       ],
-      "chave": "AMBER + LUMI + SPIKE",
+      "chave": "ALLI + GUS + JANET",
       "vitorias": 12,
       "derrotas": 0,
       "total": 12,
@@ -1276,11 +1312,95 @@
     },
     {
       "trio": [
-        "KENJI",
-        "NORI",
-        "STU"
+        "GLOWY",
+        "GRIFF",
+        "SURGE"
       ],
-      "chave": "KENJI + NORI + STU",
+      "chave": "GLOWY + GRIFF + SURGE",
+      "vitorias": 12,
+      "derrotas": 0,
+      "total": 12,
+      "winrate": 100
+    },
+    {
+      "trio": [
+        "BYRON",
+        "PEARL",
+        "THUNDER FROGS"
+      ],
+      "chave": "BYRON + PEARL + THUNDER FROGS",
+      "vitorias": 12,
+      "derrotas": 0,
+      "total": 12,
+      "winrate": 100
+    },
+    {
+      "trio": [
+        "MORTIS",
+        "STU",
+        "THUNDER FROGS"
+      ],
+      "chave": "MORTIS + STU + THUNDER FROGS",
+      "vitorias": 11,
+      "derrotas": 0,
+      "total": 11,
+      "winrate": 100
+    },
+    {
+      "trio": [
+        "DYNAMIKE",
+        "EMZ",
+        "GRIFF"
+      ],
+      "chave": "DYNAMIKE + EMZ + GRIFF",
+      "vitorias": 10,
+      "derrotas": 0,
+      "total": 10,
+      "winrate": 100
+    },
+    {
+      "trio": [
+        "DOUG",
+        "MELODIE",
+        "RICO"
+      ],
+      "chave": "DOUG + MELODIE + RICO",
+      "vitorias": 10,
+      "derrotas": 0,
+      "total": 10,
+      "winrate": 100
+    },
+    {
+      "trio": [
+        "BYRON",
+        "COLT",
+        "EDGAR"
+      ],
+      "chave": "BYRON + COLT + EDGAR",
+      "vitorias": 10,
+      "derrotas": 0,
+      "total": 10,
+      "winrate": 100
+    },
+    {
+      "trio": [
+        "GENE",
+        "NANI",
+        "PEARL"
+      ],
+      "chave": "GENE + NANI + PEARL",
+      "vitorias": 10,
+      "derrotas": 0,
+      "total": 10,
+      "winrate": 100
+    },
+    {
+      "trio": [
+        "DYNAMIKE",
+        "EMZ",
+        "GIGI"
+      ],
+      "chave": "DYNAMIKE + EMZ + GIGI",
       "vitorias": 10,
       "derrotas": 0,
       "total": 10,
@@ -1324,18 +1444,6 @@
     },
     {
       "trio": [
-        "ALLI",
-        "OTIS",
-        "THUNDER FROGS"
-      ],
-      "chave": "ALLI + OTIS + THUNDER FROGS",
-      "vitorias": 10,
-      "derrotas": 0,
-      "total": 10,
-      "winrate": 100
-    },
-    {
-      "trio": [
         "8-BIT",
         "KAZE",
         "SURGE"
@@ -1372,11 +1480,11 @@
     },
     {
       "trio": [
-        "ALLI",
-        "GUS",
-        "JANET"
+        "BROCK",
+        "CHARLIE",
+        "GUS"
       ],
-      "chave": "ALLI + GUS + JANET",
+      "chave": "BROCK + CHARLIE + GUS",
       "vitorias": 10,
       "derrotas": 0,
       "total": 10,
@@ -1384,23 +1492,11 @@
     },
     {
       "trio": [
-        "GLOWY",
-        "GRIFF",
-        "SURGE"
+        "BUZZ",
+        "GIGI",
+        "LUMI"
       ],
-      "chave": "GLOWY + GRIFF + SURGE",
-      "vitorias": 10,
-      "derrotas": 0,
-      "total": 10,
-      "winrate": 100
-    },
-    {
-      "trio": [
-        "BYRON",
-        "PEARL",
-        "THUNDER FROGS"
-      ],
-      "chave": "BYRON + PEARL + THUNDER FROGS",
+      "chave": "BUZZ + GIGI + LUMI",
       "vitorias": 10,
       "derrotas": 0,
       "total": 10,
@@ -1420,278 +1516,182 @@
     },
     {
       "trio": [
-        "CLANCY",
-        "COLETTE",
-        "COLT"
-      ],
-      "chave": "CLANCY + COLETTE + COLT",
-      "vitorias": 9,
-      "derrotas": 0,
-      "total": 9,
-      "winrate": 100
-    },
-    {
-      "trio": [
-        "MORTIS",
-        "STU",
-        "THUNDER FROGS"
-      ],
-      "chave": "MORTIS + STU + THUNDER FROGS",
-      "vitorias": 9,
-      "derrotas": 0,
-      "total": 9,
-      "winrate": 100
-    },
-    {
-      "trio": [
         "BO",
-        "GIGI",
-        "GRAY"
-      ],
-      "chave": "BO + GIGI + GRAY",
-      "vitorias": 8,
-      "derrotas": 0,
-      "total": 8,
-      "winrate": 100
-    },
-    {
-      "trio": [
-        "CHESTER",
         "DRACO",
-        "JANET"
+        "OTIS"
       ],
-      "chave": "CHESTER + DRACO + JANET",
-      "vitorias": 8,
+      "chave": "BO + DRACO + OTIS",
+      "vitorias": 10,
       "derrotas": 0,
-      "total": 8,
+      "total": 10,
       "winrate": 100
     },
     {
       "trio": [
-        "COLETTE",
-        "EMZ",
-        "GIGI"
-      ],
-      "chave": "COLETTE + EMZ + GIGI",
-      "vitorias": 8,
-      "derrotas": 0,
-      "total": 8,
-      "winrate": 100
-    },
-    {
-      "trio": [
-        "DYNAMIKE",
-        "EMZ",
-        "GRIFF"
-      ],
-      "chave": "DYNAMIKE + EMZ + GRIFF",
-      "vitorias": 8,
-      "derrotas": 0,
-      "total": 8,
-      "winrate": 100
-    },
-    {
-      "trio": [
-        "DOUG",
-        "MELODIE",
-        "RICO"
-      ],
-      "chave": "DOUG + MELODIE + RICO",
-      "vitorias": 8,
-      "derrotas": 0,
-      "total": 8,
-      "winrate": 100
-    },
-    {
-      "trio": [
-        "BYRON",
-        "COLT",
-        "EDGAR"
-      ],
-      "chave": "BYRON + COLT + EDGAR",
-      "vitorias": 8,
-      "derrotas": 0,
-      "total": 8,
-      "winrate": 100
-    },
-    {
-      "trio": [
+        "EL PRIMO",
         "GENE",
-        "NANI",
-        "PEARL"
-      ],
-      "chave": "GENE + NANI + PEARL",
-      "vitorias": 8,
-      "derrotas": 0,
-      "total": 8,
-      "winrate": 100
-    },
-    {
-      "trio": [
-        "MR. P",
-        "OTIS",
         "PIPER"
       ],
-      "chave": "MR. P + OTIS + PIPER",
-      "vitorias": 8,
+      "chave": "EL PRIMO + GENE + PIPER",
+      "vitorias": 10,
       "derrotas": 0,
-      "total": 8,
+      "total": 10,
       "winrate": 100
     },
     {
       "trio": [
-        "BIBI",
-        "MORTIS",
-        "VINCE"
+        "AMBER",
+        "BEA",
+        "OTIS"
       ],
-      "chave": "BIBI + MORTIS + VINCE",
-      "vitorias": 8,
+      "chave": "AMBER + BEA + OTIS",
+      "vitorias": 10,
       "derrotas": 0,
-      "total": 8,
-      "winrate": 100
-    },
-    {
-      "trio": [
-        "GRIFF",
-        "LOU",
-        "SANDY"
-      ],
-      "chave": "GRIFF + LOU + SANDY",
-      "vitorias": 8,
-      "derrotas": 0,
-      "total": 8,
-      "winrate": 100
-    },
-    {
-      "trio": [
-        "BULL",
-        "CHESTER",
-        "JANET"
-      ],
-      "chave": "BULL + CHESTER + JANET",
-      "vitorias": 8,
-      "derrotas": 0,
-      "total": 8,
-      "winrate": 100
-    },
-    {
-      "trio": [
-        "DYNAMIKE",
-        "EMZ",
-        "GIGI"
-      ],
-      "chave": "DYNAMIKE + EMZ + GIGI",
-      "vitorias": 8,
-      "derrotas": 0,
-      "total": 8,
-      "winrate": 100
-    },
-    {
-      "trio": [
-        "8-BIT",
-        "BULL",
-        "RICO"
-      ],
-      "chave": "8-BIT + BULL + RICO",
-      "vitorias": 8,
-      "derrotas": 0,
-      "total": 8,
+      "total": 10,
       "winrate": 100
     },
     {
       "trio": [
         "BROCK",
+        "LOU",
+        "SQUEAK"
+      ],
+      "chave": "BROCK + LOU + SQUEAK",
+      "vitorias": 10,
+      "derrotas": 0,
+      "total": 10,
+      "winrate": 100
+    },
+    {
+      "trio": [
+        "BO",
+        "OTIS",
+        "THUNDER FROGS"
+      ],
+      "chave": "BO + OTIS + THUNDER FROGS",
+      "vitorias": 10,
+      "derrotas": 0,
+      "total": 10,
+      "winrate": 100
+    },
+    {
+      "trio": [
+        "BOLT",
+        "CHARLIE",
+        "GRAY"
+      ],
+      "chave": "BOLT + CHARLIE + GRAY",
+      "vitorias": 10,
+      "derrotas": 0,
+      "total": 10,
+      "winrate": 100
+    },
+    {
+      "trio": [
+        "MANDY",
+        "MEG",
+        "MINA"
+      ],
+      "chave": "MANDY + MEG + MINA",
+      "vitorias": 10,
+      "derrotas": 0,
+      "total": 10,
+      "winrate": 100
+    },
+    {
+      "trio": [
+        "BYRON",
         "CHUCK",
-        "GRIFF"
-      ],
-      "chave": "BROCK + CHUCK + GRIFF",
-      "vitorias": 8,
-      "derrotas": 0,
-      "total": 8,
-      "winrate": 100
-    },
-    {
-      "trio": [
-        "NORI",
-        "PIERCE",
-        "RICO"
-      ],
-      "chave": "NORI + PIERCE + RICO",
-      "vitorias": 8,
-      "derrotas": 0,
-      "total": 8,
-      "winrate": 100
-    },
-    {
-      "trio": [
-        "BEA",
-        "MINA",
-        "VINCE"
-      ],
-      "chave": "BEA + MINA + VINCE",
-      "vitorias": 8,
-      "derrotas": 0,
-      "total": 8,
-      "winrate": 100
-    },
-    {
-      "trio": [
-        "BULL",
-        "RICO",
         "SPIKE"
       ],
-      "chave": "BULL + RICO + SPIKE",
-      "vitorias": 8,
+      "chave": "BYRON + CHUCK + SPIKE",
+      "vitorias": 10,
       "derrotas": 0,
-      "total": 8,
-      "winrate": 100
-    },
-    {
-      "trio": [
-        "GRAY",
-        "MELODIE",
-        "PIERCE"
-      ],
-      "chave": "GRAY + MELODIE + PIERCE",
-      "vitorias": 8,
-      "derrotas": 0,
-      "total": 8,
+      "total": 10,
       "winrate": 100
     },
     {
       "trio": [
         "EDGAR",
-        "PENNY",
-        "PIPER"
+        "FANG",
+        "RUFFS"
       ],
-      "chave": "EDGAR + PENNY + PIPER",
-      "vitorias": 8,
+      "chave": "EDGAR + FANG + RUFFS",
+      "vitorias": 10,
       "derrotas": 0,
-      "total": 8,
+      "total": 10,
       "winrate": 100
     },
     {
       "trio": [
-        "MR. P",
-        "SPIKE",
-        "STARR NOVA"
+        "AMBER",
+        "OLLIE",
+        "SPIKE"
       ],
-      "chave": "MR. P + SPIKE + STARR NOVA",
-      "vitorias": 8,
+      "chave": "AMBER + OLLIE + SPIKE",
+      "vitorias": 10,
       "derrotas": 0,
-      "total": 8,
+      "total": 10,
       "winrate": 100
     },
     {
       "trio": [
-        "HANK",
-        "MELODIE",
-        "RICO"
+        "ANGELO",
+        "BOLT",
+        "MR. P"
       ],
-      "chave": "HANK + MELODIE + RICO",
-      "vitorias": 8,
+      "chave": "ANGELO + BOLT + MR. P",
+      "vitorias": 10,
       "derrotas": 0,
-      "total": 8,
+      "total": 10,
+      "winrate": 100
+    },
+    {
+      "trio": [
+        "GRAY",
+        "MAX",
+        "THUNDER FROGS"
+      ],
+      "chave": "GRAY + MAX + THUNDER FROGS",
+      "vitorias": 10,
+      "derrotas": 0,
+      "total": 10,
+      "winrate": 100
+    },
+    {
+      "trio": [
+        "EDGAR",
+        "SHELLY",
+        "TICK"
+      ],
+      "chave": "EDGAR + SHELLY + TICK",
+      "vitorias": 10,
+      "derrotas": 0,
+      "total": 10,
+      "winrate": 100
+    },
+    {
+      "trio": [
+        "8-BIT",
+        "GALE",
+        "NORI"
+      ],
+      "chave": "8-BIT + GALE + NORI",
+      "vitorias": 10,
+      "derrotas": 0,
+      "total": 10,
+      "winrate": 100
+    },
+    {
+      "trio": [
+        "AMBER",
+        "BELLE",
+        "MELODIE"
+      ],
+      "chave": "AMBER + BELLE + MELODIE",
+      "vitorias": 10,
+      "derrotas": 0,
+      "total": 10,
       "winrate": 100
     }
   ]
