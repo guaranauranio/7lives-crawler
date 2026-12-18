@@ -1,236 +1,405 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>7Lives — Stats de Brawlers (Ranked 3v3)</title>
-<style>
-    :root {
-        --bg: #0f1220;
-        --card: #1a1e33;
-        --border: #2a2f4a;
-        --text: #e6e9f5;
-        --muted: #8b91b5;
-        --accent: #6c8cff;
-        --good: #4ade80;
-        --bad: #f87171;
-    }
-    * { box-sizing: border-box; }
-    body {
-        margin: 0;
-        font-family: 'Segoe UI', system-ui, sans-serif;
-        background: var(--bg);
-        color: var(--text);
-        min-height: 100vh;
-        padding: 24px 16px;
-    }
-    .container { max-width: 900px; margin: 0 auto; }
-    h1 { font-size: 1.5rem; margin: 0 0 4px; }
-    .sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 20px; }
-    .card {
-        background: var(--card);
-        border: 1px solid var(--border);
-        border-radius: 12px;
-        overflow: hidden;
-    }
-    .controls {
-        display: flex;
-        gap: 12px;
-        align-items: center;
-        flex-wrap: wrap;
-        padding: 14px 16px;
-        border-bottom: 1px solid var(--border);
-    }
-    .controls label { font-size: 0.85rem; color: var(--muted); }
-    select {
-        background: var(--bg);
-        color: var(--text);
-        border: 1px solid var(--border);
-        border-radius: 8px;
-        padding: 6px 10px;
-        font-size: 0.9rem;
-    }
-    input[type="text"] {
-        background: var(--bg);
-        color: var(--text);
-        border: 1px solid var(--border);
-        border-radius: 8px;
-        padding: 6px 10px;
-        font-size: 0.9rem;
-        width: 160px;
-    }
-    table { width: 100%; border-collapse: collapse; }
-    th, td { padding: 10px 14px; text-align: left; font-size: 0.92rem; }
-    th {
-        cursor: pointer;
-        user-select: none;
-        color: var(--muted);
-        border-bottom: 2px solid var(--border);
-        white-space: nowrap;
-    }
-    th:hover { color: var(--text); }
-    th.active { color: var(--accent); }
-    th .seta { font-size: 0.7rem; margin-left: 3px; }
-    tbody tr { border-bottom: 1px solid var(--border); }
-    tbody tr:last-child { border-bottom: none; }
-    tbody tr:hover { background: rgba(108, 140, 255, 0.06); }
-    .wr { font-weight: 600; }
-    .wr-alta { color: var(--good); }
-    .wr-baixa { color: var(--bad); }
-    .barra {
-        display: inline-block;
-        height: 6px;
-        border-radius: 3px;
-        background: var(--accent);
-        vertical-align: middle;
-        margin-left: 8px;
-        opacity: 0.6;
-    }
-    .status { color: var(--muted); font-size: 0.8rem; padding: 10px 16px; }
-    .erro {
-        background: var(--card);
-        border: 1px solid var(--border);
-        border-radius: 12px;
-        padding: 24px;
-        text-align: center;
-        color: var(--muted);
-    }
-    @media (max-width: 600px) {
-        th, td { padding: 8px 8px; font-size: 0.8rem; }
-        .barra { display: none; }
-    }
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>7Lives — Winrate de Brawlers</title>
+    <style>
+        :root {
+            --bg: #0f1220;
+            --card: #1a1e33;
+            --border: #2a2f4a;
+            --text: #e6e9f5;
+            --muted: #8b91b5;
+            --accent: #6c8cff;
+            --good: #4ade80;
+            --bad: #f87171;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 24px 16px;
+        }
+        .container { max-width: 900px; margin: 0 auto; }
+        h1 { font-size: 1.5rem; margin: 0 0 4px; }
+        .sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 20px; }
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .controls {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border);
+        }
+        .controls label { font-size: 0.85rem; color: var(--muted); }
+        select {
+            background: var(--bg);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 6px 10px;
+            font-size: 0.9rem;
+        }
+        input[type="text"] {
+            background: var(--bg);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 6px 10px;
+            font-size: 0.9rem;
+            width: 160px;
+        }
+        .metrics {
+            margin: 20px 0;
+            padding: 15px;
+            background: var(--card);
+            border-radius: 8px;
+        }
+        .metric-item {
+            display: flex;
+            justify-content: space-between;
+            margin: 10px 0;
+        }
+        .metric-label {
+            color: var(--muted);
+            font-weight: 500;
+        }
+        .metric-value {
+            font-weight: 600;
+            color: var(--accent);
+        }
+        .filter-group {
+            margin: 15px 0;
+            padding: 10px;
+            background: var(--card);
+            border-radius: 6px;
+        }
+        .filter-group label {
+            color: var(--muted);
+            font-weight: 500;
+            display: block;
+            margin-bottom: 5px;
+        }
+        .chart-section {
+            margin: 30px 0;
+            padding: 15px;
+            background: var(--card);
+            border-radius: 8px;
+        }
+        .chart-section h3 {
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
-<div class="container">
-    <h1>📊 7Lives — Winrate de Brawlers</h1>
-    <div class="sub">Partidas Ranked 3v3 coletadas automaticamente (últimos 30 dias)</div>
+    <div class="container">
+        <h1>7Lives — Winrate de Brawlers</h1>
+        <div class="sub">Partidas Ranked 3v3 coletadas automaticamente (últimos 30 dias)</div>
 
-    <div class="card" id="card">
+        <!-- Métricas totais -->
+        <div class="metrics" style="margin: 20px 0; padding: 15px; background: var(--card); border-radius: 8px;">
+            <div class="metric-item" style="display: flex; justify-content: space-between; margin: 10px 0;">
+                <span class="metric-label">Partidas analisadas</span>
+                <span class="metric-value" id="total-partidas">0</span>
+            </div>
+            <div class="metric-item" style="display: flex; justify-content: space-between; margin: 10px 0;">
+                <span class="metric-label">Composições</span>
+                <span class="metric-value" id="total-comps">0</span>
+            </div>
+            <div class="metric-item" style="display: flex; justify-content: space-between; margin: 10px 0;">
+                <span class="metric-label">Jogadores monitorados</span>
+                <span class="metric-value" id="total-jogadores">0</span>
+            </div>
+        </div>
+
+        <!-- Controles e filtros -->
         <div class="controls">
-            <label>Ordenar por:</label>
+            <label>Ordenar por</label>
             <select id="ordem">
                 <option value="winrate">Winrate</option>
-                <option value="total">Partidas jogadas</option>
+                <option value="total">Total de partidas</option>
             </select>
-            <label>Direção:</label>
+
+            <label>Direção</label>
             <select id="direcao">
-                <option value="desc">Maior primeiro</option>
-                <option value="asc">Menor primeiro</option>
+                <option value="desc">Maior para menor</option>
+                <option value="asc">Menor para maior</option>
             </select>
+
+            <label>Filtrar por Rank:</label>
+            <select id="filter-rank">
+                <option value="">Todos</option>
+                <option value="1-3">Bronze</option>
+                <option value="4-6">Prata</option>
+                <option value="7-9">Ouro</option>
+                <option value="10-12">Diamante</option>
+                <option value="13-15">Mítico</option>
+                <option value="16-18">Lendário</option>
+                <option value="19-21">Mestre</option>
+                <option value="22">Pro</option>
+            </select>
+
+            <label style="margin-left: 15px;">Modo + Mapa:</label>
+            <select id="filter-mode-map">
+                <option value="">Todos</option>
+                <option value="Solo">Solo</option>
+                <option value="Duo">Duo</option>
+                <option value="Triple">Triple</option>
+            </select>
+            <select id="filter-map">
+                <option value="">Todos os mapas</option>
+                <option value="Arena">Arena</option>
+                <option value="Tundra">Tundra</option>
+                <option value="Neon">Neon</option>
+            </select>
+
             <input type="text" id="busca" placeholder="Filtrar brawler...">
         </div>
-        <table>
-            <thead>
-                <tr>
-                    <th data-chave="brawler">Brawler<span class="seta"></span></th>
-                    <th data-chave="winrate">Winrate<span class="seta"></span></th>
-                    <th data-chave="total">Partidas<span class="seta"></span></th>
-                    <th data-chave="vitorias">V/D/E<span class="seta"></span></th>
-                    <th data-chave="starRate">Star Player<span class="seta"></span></th>
-                </tr>
-            </thead>
-            <tbody id="tbody">
-                <tr><td colspan="5" style="text-align:center;color:var(--muted);">Carregando...</td></tr>
-            </tbody>
-        </table>
-        <div class="status" id="status"></div>
+
+        <div class="card">
+            <div id="card" style="padding: 20px;">
+                <div id="status" class="status" style="margin: 15px 0; padding: 10px; background: var(--card); border-radius: 6px;">
+                    Última atualização: -- • 0 partidas analisadas
+                </div>
+
+                <div id="card-content" style="display: none;"></div>
+            </div>
+        </div>
+
+        <!-- Seção de gráfico e lista principal -->
+        <div class="card" style="margin-top: 20px;">
+            <div class="chart-section">
+                <h3>Desempenho Global de Brawlers</h3>
+                <canvas id="brawler-chart" height="100" style="max-width: 100%;"></canvas>
+            </div>
+
+            <div id="brawlers-lista" style="padding: 20px;">
+                <!-- Lista de brawlers será preenchida aqui -->
+            </div>
+        </div>
     </div>
-</div>
 
-<script>
-let dados = null;
-let ordenacao = { coluna: 'winrate', dir: 'desc' };
+    <script>
+        // Dados globais
+        let dados = null;
+        let ordenacao = { coluna: 'winrate', dir: 'desc' };
 
-function fmt(n, casas = 1) { return Number(n).toFixed(casas); }
-
-function render() {
-    if (!dados) return;
-    const busca = document.getElementById('busca').value.trim().toLowerCase();
-    let lista = dados.brawlers.filter(b => !busca || b.brawler.toLowerCase().includes(busca));
-
-    const { coluna, dir } = ordenacao;
-    lista.sort((a, b) => {
-        let va = a[coluna], vb = b[coluna];
-        if (typeof va === 'string') {
-            va = va.toLowerCase(); vb = (vb || '').toLowerCase();
-            return dir === 'asc' ? va.localeCompare(vb) : vb.localeCompare(va);
+        function atualizarTitulo() {
+            const ordem = document.getElementById('ordem').value;
+            const dir = document.getElementById('direcao').value;
+            document.title = `7Lives — ${ordem.charAt(0).toUpperCase() + ordem.slice(1)} (${dir})`;
         }
-        va = Number(va) || 0; vb = Number(vb) || 0;
-        return dir === 'asc' ? va - vb : vb - va;
-    });
 
-    const maxWr = Math.max(...lista.map(b => b.winrate || 0), 100);
-    const tbody = document.getElementById('tbody');
-    if (!lista.length) {
-        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--muted);">Nenhum brawler encontrado.</td></tr>';
-    } else {
-        tbody.innerHTML = lista.map(b => {
-            const wrClass = b.winrate >= 55 ? 'wr-alta' : b.winrate <= 45 ? 'wr-baixa' : '';
-            const largura = Math.round((b.winrate / maxWr) * 60);
-            return `<tr>
-                <td><strong>${b.brawler}</strong></td>
-                <td class="wr ${wrClass}">${fmt(b.winrate)}%<span class="barra" style="width:${largura}px"></span></td>
-                <td>${b.total}</td>
-                <td>${b.vitorias}/${b.derrotas}/${b.empates || 0}</td>
-                <td>${fmt(b.starRate || 0)}%</td>
-            </tr>`;
-        }).join('');
-    }
-
-    document.querySelectorAll('th').forEach(th => {
-        th.classList.toggle('active', th.dataset.chave === coluna);
-        const seta = th.querySelector('.seta');
-        seta.textContent = th.dataset.chave === coluna ? (dir === 'asc' ? '▲' : '▼') : '';
-    });
-}
-
-function atualizarTitulo() {
-    const el = document.getElementById('ordem');
-    const dir = document.getElementById('direcao');
-    ordenacao = { coluna: el.value, dir: dir.value };
-    render();
-}
-
-async function carregar() {
-    const status = document.getElementById('status');
-    try {
-        const res = await fetch('stats.json', { cache: 'no-store' });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        dados = await res.json();
-        atualizarTitulo();
-        const quando = new Date(dados.geradoEm).toLocaleString('pt-BR');
-        status.textContent = `Última atualização: ${quando} • ${dados.totalPartidas} partidas analisadas`;
-    } catch (err) {
-        document.getElementById('card').outerHTML =
-            `<div class="erro">⚠️ Não foi possível carregar os dados (${err.message}).<br>Tente recarregar a página em alguns minutos.</div>`;
-    }
-}
-
-document.getElementById('ordem').addEventListener('change', atualizarTitulo);
-document.getElementById('direcao').addEventListener('change', atualizarTitulo);
-document.getElementById('busca').addEventListener('input', render);
-document.querySelectorAll('th').forEach(th => {
-    th.addEventListener('click', () => {
-        const chave = th.dataset.chave;
-        if (ordenacao.coluna === chave) {
-            ordenacao.dir = ordenacao.dir === 'asc' ? 'desc' : 'asc';
-        } else {
-            ordenacao = { coluna: chave, dir: 'desc' };
+        function ordenarBrawlers(lista) {
+            const col = ordenacao.coluna;
+            const dir = ordenacao.dir;
+            return [...lista].sort((a, b) => {
+                const va = col === 'winrate' ? a.winrate : a.total;
+                const vb = col === 'winrate' ? b.winrate : b.total;
+                return dir === 'desc' ? vb - va : va - vb;
+            });
         }
-        // Sincroniza o dropdown
-        const el = document.getElementById('ordem');
-        const dir = document.getElementById('direcao');
-        if (chave === 'winrate' || chave === 'total') {
-            el.value = chave;
-            dir.value = ordenacao.dir;
-        }
-        render();
-    });
-});
 
-carregar();
-setInterval(carregar, 5 * 60 * 1000); // re-carrega a cada 5 min
-</script>
+        function montarPayload() {
+            return dados || { brawlers: [], comps: [], matchups: [], brawlersByRank: {}, brawlersByMode: {}, brawlersByMap: {}, mapas: [] };
+        }
+
+        async function carregarGrafico(lista) {
+            const ctx = document.getElementById('brawler-chart').getContext('2d');
+
+            // Agrupa brawlers por faixa de winrate
+            const winrateGroups = {};
+            lista.forEach(brawler => {
+                const winrate = Math.floor(brawler.winrate / 10) * 10;
+                if (!winrateGroups[winrate]) winrateGroups[winrate] = 0;
+                winrateGroups[winrate]++;
+            });
+
+            const labels = Object.keys(winrateGroups).sort((a, b) => parseInt(a) - parseInt(b));
+            const values = labels.map(wr => winrateGroups[wr]);
+
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels.map(wr => `${wr}%`),
+                    datasets: [{
+                        label: 'Brawlers',
+                        data: values,
+                        backgroundColor: 'rgba(108, 140, 255, 0.6)',
+                        borderColor: 'rgba(108, 140, 255, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: { mode: 'index', intersect: false }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Número de Brawlers'
+                            }
+                        },
+                        x: {
+                            title: {
+                                display: true,
+                                text: 'Winrate (%)'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function montarHTMLBrawlers(lista) {
+            return lista.map((brawler, i) => `
+                <div style="margin: 8px 0; padding: 8px; background: var(--card); border-radius: 4px;">
+                    <strong>${i + 1}. ${brawler.brawler}</strong> —
+                    Winrate: <span style="color: ${brawler.winrate >= 55 ? 'var(--good)' : 'var(--bad)'};">${brawler.winrate}%</span> |
+                    Partidas: ${brawler.total} |
+                    V/D/E: ${brawler.vitorias}/${brawler.derrotas}/${brawler.empates} |
+                    Star Player: ${brawler.starRate}%
+                </div>
+            `).join('');
+        }
+
+        async function carregar() {
+            const status = document.getElementById('status');
+            try {
+                const res = await fetch('stats.json', { cache: 'no-store' });
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                dados = await res.json();
+
+                // Atualiza métricas totais
+                document.getElementById('total-partidas').textContent = dados.totalPartidas;
+                document.getElementById('total-comps').textContent = dados.totalCompositions;
+                document.getElementById('total-jogadores').textContent = dados.totalBrawlers;
+
+                // Atualiza status
+                const quando = new Date(dados.geradoEm).toLocaleString('pt-BR');
+                status.textContent = `Última atualização: ${quando} • ${dados.totalPartidas} partidas analisadas`;
+
+                // Preenche mapa dinâmico no select
+                const mapSelect = document.getElementById('filter-map');
+                mapSelect.innerHTML = '<option value="">Todos os mapas</option>';
+                if (dados.mapas) {
+                    dados.mapas.forEach(m => {
+                        mapSelect.innerHTML += `<option value="${m}">${m}</option>`;
+                    });
+                }
+
+                // Renderiza brawlers inicialmente (sem filtro)
+                atualizarListaBrawlers();
+
+                // Configura eventos dos filtros
+                document.getElementById('filter-rank').addEventListener('change', atualizarListaBrawlers);
+                document.getElementById('filter-mode-map').addEventListener('change', atualizarListaBrawlers);
+                document.getElementById('filter-map').addEventListener('change', atualizarListaBrawlers);
+                document.getElementById('busca').addEventListener('input', atualizarListaBrawlers);
+                document.getElementById('ordem').addEventListener('change', () => {
+                    atualizarTitulo();
+                    atualizarListaBrawlers();
+                });
+                document.getElementById('direcao').addEventListener('change', () => {
+                    atualizarTitulo();
+                    atualizarListaBrawlers();
+                });
+
+                // Atualiza gráfico inicial
+                carregarGrafico(dados.brawlers);
+
+                // Atualiza conteúdo geral (métricas)
+                const cardContent = document.getElementById('card-content');
+                cardContent.style.display = 'block';
+                cardContent.innerHTML = `
+                    <h2>📊 Estatísticas Gerais</h2>
+                    <p><strong>Partidas analisadas:</strong> ${dados.totalPartidas}</p>
+                    <p><strong>Composições analisadas:</strong> ${dados.totalCompositions}</p>
+                    <p><strong>Jogadores monitorados:</strong> ${dados.totalBrawlers}</p>
+
+                    <h3>📊 Top Brawlers por Winrate</h3>
+                    ${montarHTMLBrawlers(dados.brawlers.slice(0, 50))}
+
+                    <h3>📊 Distribuição de Winrate</h3>
+                    <div style="height: 150px; overflow-y: auto; border: 1px solid var(--border); border-radius: 4px; padding: 10px;">
+                        ${dados.brawlers.slice(0, 50).map((brawler, i) => `
+                            <div style="display: flex; justify-content: space-between; margin: 5px 0;">
+                                <span>${i + 1}. ${brawler.brawler}</span>
+                                <span style="color: ${brawler.winrate >= 55 ? 'var(--good)' : 'var(--bad)'};">${brawler.winrate}%</span>
+                            </div>
+                        `).join('')}
+                    </div>
+
+                    <h3>⚔️ Matchups Populares</h3>
+                    ${dados.matchups.slice(0, 5).map(matchup => `
+                        <div style="margin: 8px 0; padding: 8px; background: var(--card); border-radius: 4px;">
+                            ${matchup.brawler1 || '?'} vs ${matchup.brawler2 || '?'} — ${matchup.winrate || '?'}% WR
+                        </div>
+                    `).join('')}
+                `;
+            } catch (err) {
+                document.getElementById('card').innerHTML =
+                    `<div class="erro">⚠️ Não foi possível carregar os dados (${err.message}).<br>Tente recarregar a página em alguns minutos.</div>`;
+            }
+        }
+
+        function atualizarListaBrawlers() {
+            const rank = document.getElementById('filter-rank').value;
+            const mode = document.getElementById('filter-mode-map').value;
+            const map = document.getElementById('filter-map').value;
+            const busca = document.getElementById('busca').value.toLowerCase();
+
+            // Aplica filtros em cascata
+            let lista = [...dados.brawlers]; // começa com todos
+
+            if (rank && dados.brawlersByRank && dados.brawlersByRank[rank]) {
+                const nomesRank = new Set(dados.brawlersByRank[rank].map(b => b.brawler.toUpperCase()));
+                lista = lista.filter(b => nomesRank.has(b.brawler.toUpperCase()));
+            }
+
+            if (mode && dados.brawlersByMode && dados.brawlersByMode[mode]) {
+                const nomesMode = new Set(dados.brawlersByMode[mode].map(b => b.brawler.toUpperCase()));
+                lista = lista.filter(b => nomesMode.has(b.brawler.toUpperCase()));
+            }
+
+            if (map && dados.brawlersByMap && dados.brawlersByMap[map]) {
+                const nomesMap = new Set(dados.brawlersByMap[map].map(b => b.brawler.toUpperCase()));
+                lista = lista.filter(b => nomesMap.has(b.brawler.toUpperCase()));
+            }
+
+            if (busca) {
+                lista = lista.filter(b => b.brawler.toLowerCase().includes(busca));
+            }
+
+            // Aplica ordenação
+            lista = ordenarBrawlers(lista);
+
+            // Renderiza
+            const listaEl = document.getElementById('brawlers-lista');
+            listaEl.innerHTML = montarHTMLBrawlers(lista);
+
+            // Atualiza gráfico com a lista filtrada
+            carregarGrafico(lista);
+        }
+
+        // Carrega os dados
+        carregar();
+    </script>
 </body>
 </html>
