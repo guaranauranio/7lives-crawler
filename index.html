@@ -203,6 +203,7 @@
                 <div class="card" style="margin-top:20px; background: rgba(15,23,42,0.8);">
                     <h2>💡 Sugestões Estratégicas para o seu Próximo Pick</h2>
                     <div id="sugestoes-lista">Preencha o contexto e os picks acima para receber recomendações inteligentes baseadas em matchups...</div>
+                    <div id="comp-estimativa" style="margin-top:20px; padding:15px; text-align:center; font-size:1.4rem; font-weight:800; border-top: 1px solid var(--border); display:none;"></div>
                 </div>
             </div>
         </div>
@@ -253,11 +254,12 @@
                     });
                 }
 
-                // Popular mapas gerais
+                // Popular mapas gerais e no draft também
                 if (dadosGlobais.mapas) {
                     dadosGlobais.mapas.forEach(m => {
                         const opt = document.createElement('option'); opt.value = m; opt.textContent = m;
                         selMapa.appendChild(opt.cloneNode(true));
+                        draftMapa.appendChild(opt.cloneNode(true));
                     });
                 }
 
@@ -411,6 +413,29 @@
                     <span class="suggestion-wr ${getWRClass(sc)}">${sc.toFixed(0)}%</span>
                 </div>
             `).join('') : '<i>Nenhum brawler disponível ou contexto insuficiente.</i>';
+
+            // Cálculo de Estimativa de Comp
+            const todosPicksA = [p1, p4, p5].filter(Boolean);
+            const todosPicksB = [p2, p3, p6].filter(Boolean);
+
+            if (todosPicksA.length > 0 && todosPicksB.length > 0) {
+                let totalWinA = 0;
+                let count = 0;
+                todosPicksA.forEach(a => {
+                    todosPicksB.forEach(b => {
+                        const m = (dadosGlobais.matchupsAll || []).find(x => x.brawler1 === a && x.brawler2 === b);
+                        if (m) { totalWinA += m.winrate; count++; }
+                        else { totalWinA += 50; count++; } // Neutro se não houver dados
+                    });
+                });
+                const finalA = Math.round(totalWinA / count);
+                const finalB = 100 - finalA;
+                const divEst = document.getElementById('comp-estimativa');
+                divEst.style.display = 'block';
+                divEst.innerHTML = `<span style="color:#38bdf8">TIME A ${finalA}%</span> - <span style="color:#fbbf24">${finalB}% TIME B</span>`;
+            } else {
+                document.getElementById('comp-estimativa').style.display = 'none';
+            }
         }
 
         function renderizarGrafico(topLista) {
