@@ -2,60 +2,392 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <title>7Lives Analytics — Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>7Lives Analytics — Dashboard Geral</title>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
-        :root { --bg: #0f172a; --card-bg: #1e293b; --primary: #38bdf8; --text: #f8fafc; --text-muted: #94a3b8; --border: #334155; }
-        body { font-family: sans-serif; background: var(--bg); color: var(--text); padding: 20px; }
-        .container { max-width: 1200px; margin: 0 auto; }
-        .card { background: var(--card-bg); padding: 24px; border-radius: 16px; margin-bottom: 24px; border: 1px solid var(--border); }
-        .stats-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 24px; }
-        .stat-box { background: var(--card-bg); padding: 20px; border-radius: 12px; text-align: center; border: 1px solid var(--border); }
-        .stat-box h3 { margin: 0; font-size: 2rem; color: var(--primary); }
+        :root {
+            --bg: #0f172a;
+            --card-bg: #1e293b;
+            --primary: #38bdf8;
+            --text: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --win: #4ade80;
+            --loss: #f87171;
+            --accent: #0284c7;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.5;
+        }
+        .container { max-width: 1400px; margin: 0 auto; }
+        h1 { font-size: 2.2rem; margin-bottom: 0.5rem; color: var(--primary); display: flex; align-items: center; gap: 12px; }
+        h2 { font-size: 1.3rem; color: var(--primary); border-bottom: 2px solid var(--border); padding-bottom: 10px; margin-top: 0; }
+        p.subtitle { color: var(--text-muted); margin-bottom: 1.5rem; }
+
+        .stats-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px; }
+        .stat-box {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 14px;
+            text-align: center;
+            border: 1px solid var(--border);
+            transition: transform 0.2s;
+        }
+        .stat-box:hover { transform: translateY(-3px); border-color: var(--primary); }
+        .stat-box h3 { margin: 0; font-size: 2.2rem; color: var(--primary); }
+        .stat-box p { margin: 6px 0 0; color: var(--text-muted); font-weight: 500; font-size: 0.85rem; }
+
+        .card {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 14px;
+            margin-bottom: 24px;
+            border: 1px solid rgba(255,255,255,0.05);
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+        }
+
+        .filtros { display: flex; gap: 14px; flex-wrap: wrap; align-items: flex-end; }
+        .filtros label { color: var(--text-muted); font-size: 0.8rem; font-weight: 600; display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 180px; }
+        .filtros select, .filtros input {
+            background: var(--bg);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 9px 12px;
+            font-size: 0.88rem;
+            outline: none;
+        }
+        .filtros select:focus, .filtros input:focus { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2); }
+        .filtros .hint { color: var(--primary); font-size: 0.85rem; font-weight: 600; margin-left: auto; align-self: center; padding-top: 10px; }
+
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(500px, 1fr)); gap: 20px; }
+
+        .table-container { max-height: 480px; overflow-y: auto; border: 1px solid var(--border); border-radius: 8px; }
         table { width: 100%; border-collapse: collapse; }
-        th, td { padding: 12px; text-align: left; border-bottom: 1px solid var(--border); }
+        th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--border); }
+        th {
+            background: rgba(15, 23, 42, 0.9);
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            cursor: pointer;
+            user-select: none;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        th:hover { background: rgba(56, 189, 248, 0.15); }
+        tr:hover td { background: rgba(255,255,255,0.03); }
+
+        .win { color: var(--win); font-weight: 700; }
+        .loss { color: var(--loss); font-weight: 700; }
+        .badge { background: var(--accent); color: white; padding: 3px 8px; border-radius: 6px; font-size: 0.75rem; font-weight: 600; margin-right: 3px; }
+
+        canvas { width: 100% !important; height: auto !important; max-height: 320px; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
     </style>
 </head>
 <body>
     <div class="container">
-        <h1>📊 7Lives — Dashboard</h1>
-        <div class="stats-summary" id="stats-summary"></div>
-        <div class="card">
-            <h2>📈 Desempenho Global</h2>
-            <canvas id="brawlerChart" style="max-height: 350px;"></canvas>
+        <h1>📊 7Lives — Dashboard de Análise Meta</h1>
+        <p class="subtitle">Visão geral consolidada das partidas ranqueadas coletadas automaticamente pelo CrawlerBot.</p>
+
+        <!-- Cards de Resumo -->
+        <div class="stats-summary">
+            <div class="stat-box">
+                <h3 id="statPartidas">--</h3>
+                <p>Partidas (30 dias)</p>
+            </div>
+            <div class="stat-box">
+                <h3 id="statBrawlers">--</h3>
+                <p>Brawlers Únicos</p>
+            </div>
+            <div class="stat-box">
+                <h3 id="statComps">--</h3>
+                <p>Composições (Trios)</p>
+            </div>
         </div>
+
+        <!-- Filtros Inteligentes -->
         <div class="card">
-            <h2>🏆 Estatísticas por Brawler</h2>
-            <table id="tabelaBrawlers">
-                <thead><tr><th>Brawler</th><th>Partidas</th><th>Winrate</th></tr></thead>
-                <tbody id="tbodyBrawlers"></tbody>
-            </table>
+            <h2>🔎 Filtros Inteligentes & Pesquisa</h2>
+            <div class="filtros">
+                <label>Rank / Elo
+                    <select id="filtroTier">
+                        <option value="">Todos os ranks</option>
+                        <option value="16-18">Lendário (I, II, III)</option>
+                        <option value="19-21">Mestre (I, II, III)</option>
+                        <option value="22">Pro</option>
+                        <option value="13-15">Mítico</option>
+                        <option value="10-12">Diamante</option>
+                        <option value="7-9">Ouro</option>
+                        <option value="4-6">Prata</option>
+                        <option value="1-3">Bronze</option>
+                    </select>
+                </label>
+                <label>Modo de Jogo
+                    <select id="filtroModo">
+                        <option value="">Todos os modos</option>
+                        <option value="Solo">Solo</option>
+                        <option value="Duo">Duo</option>
+                        <option value="Triple">Triple</option>
+                    </select>
+                </label>
+                <label>Mapa
+                    <select id="filtroMapa">
+                        <option value="">Todos os mapas</option>
+                    </select>
+                </label>
+                <label>Pesquisar Brawler
+                    <input type="text" id="filtroBusca" placeholder="Ex: Mortis, Piper...">
+                </label>
+                <span class="hint" id="filtroInfo">-- brawlers exibidos</span>
+            </div>
+        </div>
+
+        <!-- Gráfico Global -->
+        <div class="card">
+            <h2>📈 Desempenho Global de Brawlers (Winrate %)</h2>
+            <canvas id="brawlerChart"></canvas>
+        </div>
+
+        <!-- Tabelas Grid -->
+        <div class="grid">
+            <!-- Tabela Brawlers -->
+            <div class="card">
+                <h2>🏆 Estatísticas por Brawler</h2>
+                <p style="color:var(--text-muted); font-size: 0.8rem; margin-bottom: 12px;">Clique no cabeçalho das colunas para ordenar.</p>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th onclick="ordenarBrawlers('brawler')">Brawler ⇕</th>
+                                <th onclick="ordenarBrawlers('total')">Partidas ⇕</th>
+                                <th onclick="ordenarBrawlers('vitorias')">Vitórias ⇕</th>
+                                <th onclick="ordenarBrawlers('winrate')">Winrate ⇕</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbodyBrawlers"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Tabela Composições -->
+            <div class="card">
+                <h2>⭐ Melhores Composições (Trios)</h2>
+                <p style="color:var(--text-muted); font-size: 0.8rem; margin-bottom: 12px;">Trios com maior taxa de vitória detectados.</p>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Composição</th>
+                                <th>Partidas</th>
+                                <th>Winrate</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbodyComps"></tbody>
+                    </table>
+                </div>
+            </div>
         </div>
     </div>
+
     <script>
-        async function carregar() {
-            const res = await fetch('stats.json', { cache: 'no-store' });
-            const dados = await res.json();
+        let dadosGlobais = null;
+        let chartInstance = null;
+        let sortColuna = 'winrate';
+        let sortDirecao = 'desc';
 
-            // Métricas
-            document.getElementById('stats-summary').innerHTML = `
-                <div class="stat-box"><h3>${dados.totalPartidas}</h3><p>Partidas</p></div>
-                <div class="stat-box"><h3>${dados.brawlers.length}</h3><p>Brawlers</p></div>
-                <div class="stat-box"><h3>${dados.totalCompositions}</h3><p>Trios</p></div>
-            `;
+        async function carregarDados() {
+            try {
+                const res = await fetch('stats.json', { cache: 'no-store' });
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                dadosGlobais = await res.json();
 
-            // Tabela
-            const tbody = document.getElementById('tbodyBrawlers');
-            tbody.innerHTML = dados.brawlers.map(b => `<tr><td>${b.brawler}</td><td>${b.total}</td><td style="color:${b.winrate>=50?'#4ade80':'#f87171'}">${b.winrate}%</td></tr>`).join('');
+                // Atualizar Stats Iniciais
+                document.getElementById('statPartidas').textContent = dadosGlobais.totalPartidas || 0;
+                document.getElementById('statBrawlers').textContent = (dadosGlobais.brawlers || []).length;
+                document.getElementById('statComps').textContent = dadosGlobais.totalCompositions || (dadosGlobais.comps || []).length;
 
-            // Gráfico
-            new Chart(document.getElementById('brawlerChart'), {
+                // Popular Mapa Select
+                const selMapa = document.getElementById('filtroMapa');
+                selMapa.innerHTML = '<option value="">Todos os mapas</option>';
+                if (dadosGlobais.mapas && dadosGlobais.mapas.length) {
+                    dadosGlobais.mapas.forEach(m => {
+                        const opt = document.createElement('option');
+                        opt.value = m;
+                        opt.textContent = m;
+                        selMapa.appendChild(opt);
+                    });
+                }
+
+                // Renderizar inicialmente
+                aplicarFiltros();
+            } catch (err) {
+                console.error("Erro ao carregar dados:", err);
+                document.querySelector('.container').innerHTML += `<div style="color:var(--loss); text-align:center; margin-top:20px;">⚠️ Erro ao carregar dados (${err.message})</div>`;
+            }
+        }
+
+        function ordenarBrawlers(coluna) {
+            if (sortColuna === coluna) {
+                sortDirecao = sortDirecao === 'asc' ? 'desc' : 'asc';
+            } else {
+                sortColuna = coluna;
+                sortDirecao = 'desc';
+            }
+            aplicarFiltros();
+        }
+
+        function aplicarFiltros() {
+            if (!dadosGlobais) return;
+
+            const tier = document.getElementById('filtroTier').value;
+            const modo = document.getElementById('filtroModo').value;
+            const mapa = document.getElementById('filtroMapa').value;
+            const busca = document.getElementById('filtroBusca').value.trim().toLowerCase();
+
+            let lista = [...(dadosGlobais.brawlers || [])];
+
+            // Filtro por Rank/Tier
+            if (tier && dadosGlobais.brawlersByRank && dadosGlobais.brawlersByRank[tier]) {
+                const nomes = new Set(dadosGlobais.brawlersByRank[tier].map(b => b.brawler.toUpperCase()));
+                lista = lista.filter(b => nomes.has(b.brawler.toUpperCase()));
+            }
+
+            // Filtro por Modo
+            if (modo && dadosGlobais.brawlersByMode && dadosGlobais.brawlersByMode[modo]) {
+                const nomes = new Set(dadosGlobais.brawlersByMode[modo].map(b => b.brawler.toUpperCase()));
+                lista = lista.filter(b => nomes.has(b.brawler.toUpperCase()));
+            }
+
+            // Filtro por Mapa
+            if (mapa && dadosGlobais.brawlersByMap && dadosGlobais.brawlersByMap[mapa]) {
+                const nomes = new Set(dadosGlobais.brawlersByMap[mapa].map(b => b.brawler.toUpperCase()));
+                lista = lista.filter(b => nomes.has(b.brawler.toUpperCase()));
+            }
+
+            // Filtro de Busca por Texto
+            if (busca) {
+                lista = lista.filter(b => b.brawler.toLowerCase().includes(busca));
+            }
+
+            // Ordenação
+            lista.sort((a, b) => {
+                let va = a[sortColuna];
+                let vb = b[sortColuna];
+                if (typeof va === 'string') {
+                    va = va.toLowerCase();
+                    vb = vb.toLowerCase();
+                }
+                if (va < vb) return sortDirecao === 'asc' ? -1 : 1;
+                if (va > vb) return sortDirecao === 'asc' ? 1 : -1;
+                return 0;
+            });
+
+            // Atualizar contagem
+            document.getElementById('filtroInfo').textContent = `${lista.length} brawlers encontrados`;
+
+            // Renderizar Tabela Brawlers
+            const tbodyB = document.getElementById('tbodyBrawlers');
+            tbodyB.innerHTML = lista.map(b => `
+                <tr>
+                    <td><b>${b.brawler}</b></td>
+                    <td>${b.total}</td>
+                    <td>${b.vitorias || Math.round(b.total * b.winrate / 100)}</td>
+                    <td class="${b.winrate >= 50 ? 'win' : 'loss'}">${b.winrate}%</td>
+                </tr>
+            `).join('');
+
+            // Renderizar Tabela Composições (Trios)
+            const tbodyC = document.getElementById('tbodyComps');
+            const comps = dadosGlobais.comps || [];
+            tbodyC.innerHTML = comps.slice(0, 50).map(c => {
+                const trioBadges = (c.trio || []).map(b => `<span class="badge">${b}</span>`).join(' ');
+                return `
+                    <tr>
+                        <td>${trioBadges}</td>
+                        <td>${c.total}</td>
+                        <td class="${c.winrate >= 50 ? 'win' : 'loss'}">${c.winrate}%</td>
+                    </tr>
+                `;
+            }).join('');
+
+            // Renderizar Gráfico
+            renderizarGrafico(lista);
+        }
+
+        function renderizarGrafico(listaBrawlers) {
+            const ctx = document.getElementById('brawlerChart').getContext('2d');
+
+            // Top 40 para o gráfico não ficar espremido
+            const topLista = listaBrawlers.slice(0, 45);
+
+            const labels = topLista.map(b => b.brawler);
+            const dataWinrate = topLista.map(b => b.winrate);
+            const colors = topLista.map(b => b.winrate >= 55 ? '#4ade80' : b.winrate >= 50 ? '#38bdf8' : '#f87171');
+
+            if (chartInstance) {
+                chartInstance.destroy();
+            }
+
+            chartInstance = new Chart(ctx, {
                 type: 'bar',
-                data: { labels: dados.brawlers.map(b => b.brawler), datasets: [{ label: 'Winrate %', data: dados.brawlers.map(b => b.winrate), backgroundColor: '#38bdf8' }] },
-                options: { responsive: true, maintainAspectRatio: false }
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Winrate %',
+                        data: dataWinrate,
+                        backgroundColor: colors,
+                        borderRadius: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: (ctx) => `Winrate: ${ctx.raw}%`
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            min: 0,
+                            max: 100,
+                            ticks: { color: '#94a3b8' },
+                            grid: { color: '#334155' }
+                        },
+                        x: {
+                            ticks: { color: '#94a3b8', font: { size: 10 }, maxRotation: 45 },
+                            grid: { display: false }
+                        }
+                    }
+                }
             });
         }
-        carregar();
+
+        // Listeners nos filtros
+        document.getElementById('filtroTier').addEventListener('change', aplicarFiltros);
+        document.getElementById('filtroModo').addEventListener('change', aplicarFiltros);
+        document.getElementById('filtroMapa').addEventListener('change', aplicarFiltros);
+        document.getElementById('filtroBusca').addEventListener('input', aplicarFiltros);
+
+        // Inicializar
+        carregarDados();
     </script>
 </body>
 </html>
