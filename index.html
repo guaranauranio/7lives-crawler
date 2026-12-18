@@ -179,10 +179,14 @@
                     <!-- Bans -->
                     <div class="draft-side" style="border-color: #f87171;">
                         <h3 style="color:#f87171; margin-top:0;">Banimentos (Até 6)</h3>
-                        <div class="draft-slot"><span class="draft-label">Ban 1</span><input type="text" id="ban1" class="pick-input" list="brawlers-list" placeholder="Banido..." oninput="updateDraft()"></div>
-                        <div class="draft-slot"><span class="draft-label">Ban 2</span><input type="text" id="ban2" class="pick-input" list="brawlers-list" placeholder="Banido..." oninput="updateDraft()"></div>
-                        <div class="draft-slot"><span class="draft-label">Ban 3</span><input type="text" id="ban3" class="pick-input" list="brawlers-list" placeholder="Banido..." oninput="updateDraft()"></div>
-                        <div class="draft-slot"><span class="draft-label">Ban 4</span><input type="text" id="ban4" class="pick-input" list="brawlers-list" placeholder="Banido..." oninput="updateDraft()"></div>
+                        <div id="ban-slots">
+                            <div class="draft-slot"><span class="draft-label">Ban 1</span><input type="text" id="ban1" class="pick-input" list="brawlers-list" placeholder="Banido..." oninput="updateDraft()"></div>
+                            <div class="draft-slot"><span class="draft-label">Ban 2</span><input type="text" id="ban2" class="pick-input" list="brawlers-list" placeholder="Banido..." oninput="updateDraft()"></div>
+                            <div class="draft-slot"><span class="draft-label">Ban 3</span><input type="text" id="ban3" class="pick-input" list="brawlers-list" placeholder="Banido..." oninput="updateDraft()"></div>
+                            <div class="draft-slot"><span class="draft-label">Ban 4</span><input type="text" id="ban4" class="pick-input" list="brawlers-list" placeholder="Banido..." oninput="updateDraft()"></div>
+                            <div class="draft-slot"><span class="draft-label">Ban 5</span><input type="text" id="ban5" class="pick-input" list="brawlers-list" placeholder="Banido..." oninput="updateDraft()"></div>
+                            <div class="draft-slot"><span class="draft-label">Ban 6</span><input type="text" id="ban6" class="pick-input" list="brawlers-list" placeholder="Banido..." oninput="updateDraft()"></div>
+                        </div>
                     </div>
 
                     <!-- Time B -->
@@ -235,10 +239,12 @@
                 });
 
                 // Popular Modos e Mapas dinamicamente
-                const modosSet = new Set();
                 const mapaPorModo = {};
                 (dadosGlobais.mapas || []).forEach(m => {
-                    // Como os mapas podem vir associados, vamos extrair se houver no payload ou usar padrão
+                    if (m.modo) {
+                        if (!mapaPorModo[m.modo]) mapaPorModo[m.modo] = new Set();
+                        mapaPorModo[m.modo].add(m.mapa);
+                    }
                 });
 
                 // Preencher select de mapas gerais e modos
@@ -253,10 +259,24 @@
                     draftModo.appendChild(opt);
                 });
 
-                if (dadosGlobais.mapas) {
+                // Popular mapas por modo (para o draft)
+                const draftMapas = document.getElementById('draftMapa');
+                draftMapas.innerHTML = '';
+                const modosComMapas = Object.keys(mapaPorModo);
+                if (modosComMapas.length > 0) {
+                    modosComMapas.forEach(modo => {
+                        const opt = document.createElement('option'); opt.value = modo; opt.textContent = modo;
+                        draftModo.appendChild(opt);
+                        const mapasDoModo = mapaPorModo[modo];
+                        mapasDoModo.forEach(mapa => {
+                            const optMapa = document.createElement('option'); optMapa.value = mapa; optMapa.textContent = mapa;
+                            draftMapa.appendChild(optMapa);
+                        });
+                    });
+                } else {
+                    // Fallback: apenas mapas gerais
                     dadosGlobais.mapas.forEach(m => {
                         const opt = document.createElement('option'); opt.value = m; opt.textContent = m;
-                        selMapa.appendChild(opt.cloneNode(true));
                         draftMapa.appendChild(opt);
                     });
                 }
@@ -266,7 +286,26 @@
         }
 
         function atualizarMapasPorModo() {
-            // Futuro refinamento se necessário
+            const modo = document.getElementById('draftModo').value;
+            const mapaSelect = document.getElementById('draftMapa');
+            mapaSelect.innerHTML = '';
+            const optVazio = document.createElement('option');
+            optVazio.value = ''; optVazio.textContent = 'Selecione o Mapa...';
+            mapaSelect.appendChild(optVazio);
+            if (dadosGlobais.mapasPorModo && dadosGlobais.mapasPorModo[modo]) {
+                dadosGlobais.mapasPorModo[modo].forEach(mapa => {
+                    const opt = document.createElement('option');
+                    opt.value = mapa; opt.textContent = mapa;
+                    mapaSelect.appendChild(opt);
+                });
+            } else {
+                // Fallback: mostra todos os mapas se não houver mapeamento por modo
+                (dadosGlobais.mapas || []).forEach(m => {
+                    const opt = document.createElement('option');
+                    opt.value = m; opt.textContent = m;
+                    mapaSelect.appendChild(opt);
+                });
+            }
             updateDraft();
         }
 
@@ -333,6 +372,7 @@
             if (!dadosGlobais) return;
             const meuTime = document.getElementById('meuTime').value; // 'A' ou 'B'
             const mapa = document.getElementById('draftMapa').value;
+            const modoSelecionado = document.getElementById('draftModo').value;
 
             const p1 = document.getElementById('pick1').value.trim().toUpperCase();
             const p2 = document.getElementById('pick2').value.trim().toUpperCase();
@@ -353,12 +393,23 @@
                 const nomeB = b.brawler.toUpperCase();
                 if (ocupados.has(nomeB)) return; // Exclui banidos e já escolhidos
 
+                // Ignora brawlers com menos de 3 partidas (evita sugestões outliers como Wendy)
+                if (b.total < 3) return;
+
                 let score = b.winrate;
 
-                // Ajuste por Mapa
+                // Ajuste por Mapa (filtrado pelo modo escolhido)
                 if (mapa && dadosGlobais.brawlersByMap?.[mapa]) {
                     const bm = dadosGlobais.brawlersByMap[mapa].find(x => x.brawler.toUpperCase() === nomeB);
                     if (bm) score += (bm.winrate - 50) * 0.4;
+                } else if (modoSelecionado) {
+                    const mapasModo = dadosGlobais.mapasPorModo[modoSelecionado];
+                    if (mapasModo) {
+                        for (const m of mapasModo) {
+                            const bm = dadosGlobais.brawlersByMap[m]?.find(x => x.brawler.toUpperCase() === nomeB);
+                            if (bm) score += (bm.winrate - 50) * 0.4;
+                        }
+                    }
                 }
 
                 // Ajuste de Counter contra os Inimigos (Prioridade se formos o Time B respondendo ou contra-atacando)
