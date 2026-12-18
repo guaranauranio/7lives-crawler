@@ -34,26 +34,25 @@
         .filtros .hint { color: var(--primary); font-size: 0.85rem; font-weight: 600; margin-left: auto; align-self: center; padding-top: 10px; }
 
         .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(500px, 1fr)); gap: 20px; }
-
         .table-container { max-height: 480px; overflow-y: auto; border: 1px solid var(--border); border-radius: 8px; }
         table { width: 100%; border-collapse: collapse; }
         th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--border); }
-        th { background: rgba(15, 23, 42, 0.9); color: var(--primary); font-size: 0.78rem; text-transform: uppercase; cursor: pointer; position: sticky; top: 0; z-index: 10; user-select: none; }
+        th { background: rgba(15, 23, 42, 0.9); color: var(--primary); font-size: 0.78rem; text-transform: uppercase; cursor: position: sticky; top: 0; z-index: 10; user-select: none; }
         th:hover { background: rgba(56, 189, 248, 0.15); }
         tr:hover td { background: rgba(255,255,255,0.03); }
 
         .win { color: var(--win); font-weight: 700; }
         .loss { color: var(--loss); font-weight: 700; }
-        .badge { background: var(--accent); color: white; padding: 3px 8px; border-radius: 6px; font-size: 0.75rem; font-weight: 600; margin-right: 3px; }
+        .badge { background: #0284c7; color: white; padding: 3px 8px; border-radius: 6px; font-size: 0.75rem; font-weight: 600; margin-right: 3px; }
 
-        /* Estilos da Calculadora de Draft */
+        /* Estilos da Calculadora de Draft Ágil */
         .draft-container { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
         .draft-side { background: rgba(15, 23, 42, 0.3); padding: 15px; border-radius: 12px; border: 1px solid var(--border); }
-        .draft-slot { background: var(--bg); padding: 10px; border-radius: 8px; margin-bottom: 10px; border: 1px dashed var(--border); display: flex; flex-direction: column; min-height: 60px; font-weight: 600; }
-        .draft-slot.filled { border-style: solid; border-color: var(--primary); }
+        .draft-slot { background: var(--bg); padding: 10px; border-radius: 8px; margin-bottom: 10px; border: 1px dashed var(--border); display: flex; flex-direction: column; font-weight: 600; }
         .draft-label { font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; margin-bottom: 4px; display: block; }
-        .pick-selector { width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 6px; margin-top: 2px; outline: none; }
-        .suggestion-card { background: var(--card-bg); padding: 10px; border-radius: 8px; margin-bottom: 8px; border-left: 4px solid var(--primary); display: flex; justify-content: space-between; align-items: center; }
+        .pick-input { width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 8px; font-size: 0.9rem; outline: none; }
+        .pick-input:focus { border-color: var(--primary); }
+        .suggestion-card { background: var(--card-bg); padding: 12px 16px; border-radius: 8px; margin-bottom: 8px; border-left: 4px solid var(--primary); display: flex; justify-content: space-between; align-items: center; }
         .suggestion-wr { font-weight: bold; font-size: 1.1rem; }
         canvas { width: 100% !important; height: auto !important; max-height: 320px; }
     </style>
@@ -61,11 +60,27 @@
 <body>
     <div class="container">
         <h1>📊 7Lives — Dashboard Elite</h1>
-        <p class="subtitle">Estatísticas atualizadas em tempo real do meta ranqueado.</p>
+        <p class="subtitle">Estatísticas e Simulador de Draft Rápido para Ranqueada.</p>
 
         <div class="tabs">
             <button class="tab-btn active" onclick="switchTab('meta')">Análise Meta</button>
-            <button class="tab-btn" onclick="switchTab('draft')">Calculadora de Draft</button>
+            <button class="tab-btn" onclick="switchTab('draft')">Calculadora de Draft Ágil</button>
+        </div>
+
+        <!-- Cards de Resumo (Partidas, Brawlers, Composições) -->
+        <div class="stats-summary" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px;">
+            <div class="card" style="margin-bottom:0; text-align:center; padding:16px;">
+                <h3 id="statPartidas" style="font-size:2rem; margin:0; color:var(--primary);">--</h3>
+                <p style="margin:4px 0 0; color:var(--text-muted); font-size:0.85rem;">Partidas Analisadas</p>
+            </div>
+            <div class="card" style="margin-bottom:0; text-align:center; padding:16px;">
+                <h3 id="statBrawlers" style="font-size:2rem; margin:0; color:var(--primary);">--</h3>
+                <p style="margin:4px 0 0; color:var(--text-muted); font-size:0.85rem;">Brawlers Registrados</p>
+            </div>
+            <div class="card" style="margin-bottom:0; text-align:center; padding:16px;">
+                <h3 id="statComps" style="font-size:2rem; margin:0; color:var(--primary);">--</h3>
+                <p style="margin:4px 0 0; color:var(--text-muted); font-size:0.85rem;">Composições (Trios)</p>
+            </div>
         </div>
 
         <!-- ABA ANÁLISE META -->
@@ -100,7 +115,6 @@
             <div class="grid">
                 <div class="card">
                     <h2>🏆 Estatísticas por Brawler</h2>
-                    <p style="color:var(--text-muted); font-size: 0.8rem; margin-bottom: 12px;">Clique nos cabeçalhos para ordenar.</p>
                     <div class="table-container">
                         <table>
                             <thead>
@@ -117,16 +131,9 @@
 
                 <div class="card">
                     <h2>⭐ Melhores Composições (Trios)</h2>
-                    <p style="color:var(--text-muted); font-size: 0.8rem; margin-bottom: 12px;">Trios com maior taxa de vitória.</p>
                     <div class="table-container">
                         <table>
-                            <thead>
-                                <tr>
-                                    <th>Composição</th>
-                                    <th>Partidas</th>
-                                    <th>Winrate</th>
-                                </tr>
-                            </thead>
+                            <thead><tr><th>Composição</th><th>Partidas</th><th>Winrate</th></tr></thead>
                             <tbody id="tbodyComps"></tbody>
                         </table>
                     </div>
@@ -137,38 +144,61 @@
         <!-- ABA CALCULADORA DE DRAFT -->
         <div id="tab-draft" style="display:none;">
             <div class="card">
-                <h2>🛠️ Simulador de Draft (1-4-5 vs 2-3-6)</h2>
-                <p class="subtitle">Insira o mapa, bans e os picks na ordem correta para ver as melhores sugestões em tempo real.</p>
+                <h2>🛠️ Simulador de Draft Rápido (1-4-5 vs 2-3-6)</h2>
+                <p class="subtitle">Digite as primeiras letras do brawler para autocompletar instantaneamente.</p>
+
+                <!-- Contexto inicial -->
+                <div style="display: flex; gap: 15px; margin-bottom: 20px; flex-wrap: wrap;">
+                    <label style="flex:1; min-width:200px; color:var(--text-muted); font-size:0.8rem; font-weight:600;">Você é qual time?
+                        <select id="meuTime" class="pick-input" onchange="updateDraft()">
+                            <option value="A">Time A (Picks 1, 4, 5 - First Pick)</option>
+                            <option value="B">Time B (Picks 2, 3, 6)</option>
+                        </select>
+                    </label>
+                    <label style="flex:1; min-width:200px; color:var(--text-muted); font-size:0.8rem; font-weight:600;">Modo de Jogo
+                        <select id="draftModo" class="pick-input" onchange="atualizarMapasPorModo()">
+                            <option value="">Selecione o Modo...</option>
+                        </select>
+                    </label>
+                    <label style="flex:1; min-width:200px; color:var(--text-muted); font-size:0.8rem; font-weight:600;">Mapa
+                        <select id="draftMapa" class="pick-input" onchange="updateDraft()">
+                            <option value="">Selecione o Mapa...</option>
+                        </select>
+                    </label>
+                </div>
 
                 <div class="draft-container">
-                    <div class="draft-side">
-                        <h3>Time A (Picks 1, 4, 5)</h3>
-                        <div class="draft-slot"><span class="draft-label">Pick 1 (FIRST PICK)</span><select id="pick1" class="pick-selector" onchange="updateDraft()"><option value="">Selecione...</option></select></div>
-                        <div class="draft-slot"><span class="draft-label">Pick 4</span><select id="pick4" class="pick-selector" onchange="updateDraft()"><option value="">Selecione...</option></select></div>
-                        <div class="draft-slot"><span class="draft-label">Pick 5</span><select id="pick5" class="pick-selector" onchange="updateDraft()"><option value="">Selecione...</option></select></div>
+                    <!-- Time A -->
+                    <div class="draft-side" style="border-color: #38bdf8;">
+                        <h3 style="color:#38bdf8; margin-top:0;">Time A (1, 4, 5)</h3>
+                        <div class="draft-slot"><span class="draft-label">Pick 1</span><input type="text" id="pick1" class="pick-input" list="brawlers-list" placeholder="Digite o brawler..." oninput="updateDraft()"></div>
+                        <div class="draft-slot"><span class="draft-label">Pick 4</span><input type="text" id="pick4" class="pick-input" list="brawlers-list" placeholder="Digite o brawler..." oninput="updateDraft()"></div>
+                        <div class="draft-slot"><span class="draft-label">Pick 5</span><input type="text" id="pick5" class="pick-input" list="brawlers-list" placeholder="Digite o brawler..." oninput="updateDraft()"></div>
                     </div>
 
-                    <div class="draft-side">
-                        <h3>Contexto & Bans</h3>
-                        <label style="color:var(--text-muted); font-size:0.8rem;">Mapa da Partida
-                            <select id="draftMapa" class="pick-selector" onchange="updateDraft()"><option value="">Selecione o Mapa...</option></select>
-                        </label>
-                        <hr style="border-color:var(--border); margin: 15px 0;">
-                        <span class="draft-label">Banimentos</span>
-                        <div id="ban-slots"></div>
+                    <!-- Bans -->
+                    <div class="draft-side" style="border-color: #f87171;">
+                        <h3 style="color:#f87171; margin-top:0;">Banimentos (Até 6)</h3>
+                        <div class="draft-slot"><span class="draft-label">Ban 1</span><input type="text" id="ban1" class="pick-input" list="brawlers-list" placeholder="Banido..." oninput="updateDraft()"></div>
+                        <div class="draft-slot"><span class="draft-label">Ban 2</span><input type="text" id="ban2" class="pick-input" list="brawlers-list" placeholder="Banido..." oninput="updateDraft()"></div>
+                        <div class="draft-slot"><span class="draft-label">Ban 3</span><input type="text" id="ban3" class="pick-input" list="brawlers-list" placeholder="Banido..." oninput="updateDraft()"></div>
+                        <div class="draft-slot"><span class="draft-label">Ban 4</span><input type="text" id="ban4" class="pick-input" list="brawlers-list" placeholder="Banido..." oninput="updateDraft()"></div>
                     </div>
 
-                    <div class="draft-side">
-                        <h3>Time B (Picks 2, 3, 6)</h3>
-                        <div class="draft-slot"><span class="draft-label">Pick 2</span><select id="pick2" class="pick-selector" onchange="updateDraft()"><option value="">Selecione...</option></select></div>
-                        <div class="draft-slot"><span class="draft-label">Pick 3</span><select id="pick3" class="pick-selector" onchange="updateDraft()"><option value="">Selecione...</option></select></div>
-                        <div class="draft-slot"><span class="draft-label">Pick 6 (LAST PICK)</span><select id="pick6" class="pick-selector" onchange="updateDraft()"><option value="">Selecione...</option></select></div>
+                    <!-- Time B -->
+                    <div class="draft-side" style="border-color: #fbbf24;">
+                        <h3 style="color:#fbbf24; margin-top:0;">Time B (2, 3, 6)</h3>
+                        <div class="draft-slot"><span class="draft-label">Pick 2</span><input type="text" id="pick2" class="pick-input" list="brawlers-list" placeholder="Digite o brawler..." oninput="updateDraft()"></div>
+                        <div class="draft-slot"><span class="draft-label">Pick 3</span><input type="text" id="pick3" class="pick-input" list="brawlers-list" placeholder="Digite o brawler..." oninput="updateDraft()"></div>
+                        <div class="draft-slot"><span class="draft-label">Pick 6</span><input type="text" id="pick6" class="pick-input" list="brawlers-list" placeholder="Digite o brawler..." oninput="updateDraft()"></div>
                     </div>
                 </div>
 
-                <div class="card" style="margin-top:20px; background: rgba(15,23,42,0.6);">
-                    <h2>💡 Sugestões Ideais para o Próximo Pick</h2>
-                    <div id="sugestoes-lista">Selecione os brawlers acima para ver as recomendações baseadas em matchups...</div>
+                <datalist id="brawlers-list"></datalist>
+
+                <div class="card" style="margin-top:20px; background: rgba(15,23,42,0.8);">
+                    <h2>💡 Sugestões Estratégicas para o seu Próximo Pick</h2>
+                    <div id="sugestoes-lista">Preencha o contexto e os picks acima para receber recomendações inteligentes baseadas em matchups...</div>
                 </div>
             </div>
         </div>
@@ -191,8 +221,38 @@
                 const res = await fetch('stats.json', { cache: 'no-store' });
                 dadosGlobais = await res.json();
 
+                // Popular dados iniciais
+                document.getElementById('statPartidas').textContent = dadosGlobais.totalPartidas || 0;
+                document.getElementById('statBrawlers').textContent = (dadosGlobais.brawlers || []).length;
+                document.getElementById('statComps').textContent = dadosGlobais.totalCompositions || (dadosGlobais.comps || []).length;
+
+                // Popular datalist global para autocomplete rápido
+                const brawlersNomes = (dadosGlobais.brawlers || []).map(b => b.brawler).sort();
+                const datalist = document.getElementById('brawlers-list');
+                brawlersNomes.forEach(n => {
+                    const opt = document.createElement('option'); opt.value = n;
+                    datalist.appendChild(opt);
+                });
+
+                // Popular Modos e Mapas dinamicamente
+                const modosSet = new Set();
+                const mapaPorModo = {};
+                (dadosGlobais.mapas || []).forEach(m => {
+                    // Como os mapas podem vir associados, vamos extrair se houver no payload ou usar padrão
+                });
+
+                // Preencher select de mapas gerais e modos
                 const selMapa = document.getElementById('filtroMapa');
                 const draftMapa = document.getElementById('draftMapa');
+                const draftModo = document.getElementById('draftModo');
+
+                // Mapeamento simulado de modos comuns do Brawl com base nos dados
+                const modosFixos = ['Bounty', 'Pique-Gema', 'Fute-Brawl', 'Heist', 'Hot Zone', 'Knockout', 'Brawl Ball'];
+                modosFixos.forEach(mod => {
+                    const opt = document.createElement('option'); opt.value = mod; opt.textContent = mod;
+                    draftModo.appendChild(opt);
+                });
+
                 if (dadosGlobais.mapas) {
                     dadosGlobais.mapas.forEach(m => {
                         const opt = document.createElement('option'); opt.value = m; opt.textContent = m;
@@ -201,28 +261,13 @@
                     });
                 }
 
-                // Popular seletores de draft
-                const brawlersNomes = (dadosGlobais.brawlers || []).map(b => b.brawler).sort();
-                ['pick1', 'pick2', 'pick3', 'pick4', 'pick5', 'pick6'].forEach(id => {
-                    const sel = document.getElementById(id);
-                    brawlersNomes.forEach(n => {
-                        const opt = document.createElement('option'); opt.value = n; opt.textContent = n;
-                        sel.appendChild(opt);
-                    });
-                });
-
-                // Criar slots de ban
-                const banDiv = document.getElementById('ban-slots');
-                for (let i = 1; i <= 6; i++) {
-                    const sel = document.createElement('select'); sel.className = 'pick-selector'; sel.onchange = updateDraft;
-                    sel.style.marginBottom = '6px';
-                    sel.innerHTML = '<option value="">Ban ' + i + '</option>';
-                    brawlersNomes.forEach(n => { sel.innerHTML += `<option value="${n}">${n}</option>`; });
-                    banDiv.appendChild(sel);
-                }
-
                 aplicarFiltros();
             } catch (err) { console.error("Erro ao carregar:", err); }
+        }
+
+        function atualizarMapasPorModo() {
+            // Futuro refinamento se necessário
+            updateDraft();
         }
 
         function switchTab(tab) {
@@ -286,32 +331,55 @@
 
         function updateDraft() {
             if (!dadosGlobais) return;
+            const meuTime = document.getElementById('meuTime').value; // 'A' ou 'B'
             const mapa = document.getElementById('draftMapa').value;
-            const ocupados = new Set([
-                document.getElementById('pick1').value, document.getElementById('pick2').value,
-                document.getElementById('pick3').value, document.getElementById('pick4').value,
-                document.getElementById('pick5').value, document.getElementById('pick6').value,
-                ...Array.from(document.querySelectorAll('#ban-slots select')).map(s => s.value)
-            ].filter(Boolean));
+
+            const p1 = document.getElementById('pick1').value.trim().toUpperCase();
+            const p2 = document.getElementById('pick2').value.trim().toUpperCase();
+            const p3 = document.getElementById('pick3').value.trim().toUpperCase();
+            const p4 = document.getElementById('pick4').value.trim().toUpperCase();
+            const p5 = document.getElementById('pick5').value.trim().toUpperCase();
+            const p6 = document.getElementById('pick6').value.trim().toUpperCase();
+
+            const bans = Array.from(document.querySelectorAll('#ban-slots input')).map(i => i.value.trim().toUpperCase()).filter(Boolean);
+
+            const meusPicks = meuTime === 'A' ? [p1, p4, p5].filter(Boolean) : [p2, p3, p6].filter(Boolean);
+            const inimigos = meuTime === 'A' ? [p2, p3, p6].filter(Boolean) : [p1, p4, p5].filter(Boolean);
+
+            const ocupados = new Set([p1, p2, p3, p4, p5, p6, ...bans]);
 
             const scores = {};
             dadosGlobais.brawlers.forEach(b => {
-                if (ocupados.has(b.brawler)) return;
+                const nomeB = b.brawler.toUpperCase();
+                if (ocupados.has(nomeB)) return; // Exclui banidos e já escolhidos
+
                 let score = b.winrate;
+
+                // Ajuste por Mapa
                 if (mapa && dadosGlobais.brawlersByMap?.[mapa]) {
-                    const bm = dadosGlobais.brawlersByMap[mapa].find(x => x.brawler === b.brawler);
+                    const bm = dadosGlobais.brawlersByMap[mapa].find(x => x.brawler.toUpperCase() === nomeB);
                     if (bm) score += (bm.winrate - 50) * 0.4;
                 }
+
+                // Ajuste de Counter contra os Inimigos (Prioridade se formos o Time B respondendo ou contra-atacando)
+                inimigos.forEach(inimigo => {
+                    const m = (dadosGlobais.matchupsAll || []).find(x => x.brawler1.toUpperCase() === nomeB && x.brawler2.toUpperCase() === inimigo);
+                    if (m) {
+                        // Se temos vantagem contra o inimigo, aumenta bastante o score
+                        score += (m.winrate - 50) * 0.9;
+                    }
+                });
+
                 scores[b.brawler] = score;
             });
 
             const top = Object.entries(scores).sort((a,b) => b[1] - a[1]).slice(0, 6);
             document.getElementById('sugestoes-lista').innerHTML = top.length ? top.map(([nome, sc]) => `
                 <div class="suggestion-card">
-                    <span><b>${nome}</b> (Score Sugestão: ${sc.toFixed(1)})</span>
+                    <span><b>${nome}</b> (Score Tático: ${sc.toFixed(1)})</span>
                     <span class="suggestion-wr ${getWRClass(sc)}">${sc.toFixed(0)}%</span>
                 </div>
-            `).join('') : '<i>Nenhum brawler disponível com os filtros atuais.</i>';
+            `).join('') : '<i>Nenhum brawler disponível ou contexto insuficiente.</i>';
         }
 
         function renderizarGrafico(topLista) {
