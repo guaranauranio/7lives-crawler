@@ -409,20 +409,18 @@
                 const nomeB = b.brawler.toUpperCase();
                 if (ocupados.has(nomeB)) return; // Exclui banidos e já escolhidos
 
-                // Ignora brawlers com menos de 3 partidas
+                // Filtro base de segurança
                 if (b.total < 3) return;
 
-                let score = b.winrate;
-
-                // Fator de Popularidade/Confiança (Logarítmico ou proporcional para valorizar quem tem mais partidas)
-                // Exemplo: brawlers com mais partidas ganham um boost de confiabilidade de até +8 pontos no score
-                const fatorPopularidade = Math.min(1.0, b.total / (maxPartidasBrawler * 0.3)); // escala até 30% do mais popular
-                score += fatorPopularidade * 8;
+                // MÉDIA PONDERADA: Winrate (65%) + Popularidade (35%)
+                // Isso prioriza brawlers sólidos do meta sobre "sortudos" com 2-3 partidas
+                const popRelativa = (b.total / maxPartidasBrawler) * 100;
+                let score = (b.winrate * 0.65) + (popRelativa * 0.35);
 
                 // Ajuste por Mapa (filtrado pelo modo escolhido)
                 if (mapa && dadosGlobais.brawlersByMap?.[mapa]) {
                     const bm = dadosGlobais.brawlersByMap[mapa].find(x => x.brawler.toUpperCase() === nomeB);
-                    if (bm) score += (bm.winrate - 50) * 0.5;
+                    if (bm) score += (bm.winrate - 50) * 0.4;
                 } else if (modoSelecionado) {
                     const mapasModo = dadosGlobais.mapasPorModo[modoSelecionado];
                     if (mapasModo && mapasModo.length > 0) {
@@ -432,7 +430,7 @@
                             const bm = dadosGlobais.brawlersByMap[m]?.find(x => x.brawler.toUpperCase() === nomeB);
                             if (bm) { bonusModo += (bm.winrate - 50); countMapas++; }
                         }
-                        if (countMapas > 0) score += (bonusModo / countMapas) * 0.5;
+                        if (countMapas > 0) score += (bonusModo / countMapas) * 0.4;
                     }
                 }
 
@@ -440,7 +438,7 @@
                 inimigos.forEach(inimigo => {
                     const m = (dadosGlobais.matchupsAll || []).find(x => x.brawler1.toUpperCase() === nomeB && x.brawler2.toUpperCase() === inimigo);
                     if (m) {
-                        score += (m.winrate - 50) * 1.2;
+                        score += (m.winrate - 50) * 1.0;
                     }
                 });
 
