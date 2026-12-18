@@ -368,6 +368,8 @@
             const allInputs = Array.from(document.querySelectorAll('.pick-input[type="text"]'));
             const todosOsPicks = allInputs.map(i => i.value.trim().toUpperCase()).filter(Boolean);
 
+            const ocupados = new Set([...todosOsPicks, ...bans]);
+
             // Validação visual de brawlers duplicados ou banidos
             allInputs.forEach(input => {
                 const val = input.value.trim().toUpperCase();
@@ -385,7 +387,6 @@
             });
 
             // Atualiza o datalist para esconder brawlers ocupados
-            const ocupados = new Set(todosOsPicks);
             const datalist = document.getElementById('brawlers-list');
             datalist.innerHTML = '';
             (dadosGlobais.brawlers || []).forEach(b => {
@@ -398,8 +399,6 @@
 
             const meusPicks = meuTime === 'A' ? [p1, p4, p5].filter(Boolean) : [p2, p3, p6].filter(Boolean);
             const inimigos = meuTime === 'A' ? [p2, p3, p6].filter(Boolean) : [p1, p4, p5].filter(Boolean);
-
-            const ocupados = new Set([p1, p2, p3, p4, p5, p6, ...bans]);
 
             // Encontra o máximo de partidas para normalizar a popularidade
             let maxPartidasBrawler = 1;
