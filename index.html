@@ -239,45 +239,25 @@
                 });
 
                 // Popular Modos e Mapas dinamicamente
-                const mapaPorModo = {};
-                (dadosGlobais.mapas || []).forEach(m => {
-                    if (m.modo) {
-                        if (!mapaPorModo[m.modo]) mapaPorModo[m.modo] = new Set();
-                        mapaPorModo[m.modo].add(m.mapa);
-                    }
-                });
-
-                // Preencher select de mapas gerais e modos
-                const selMapa = document.getElementById('filtroMapa');
-                const draftMapa = document.getElementById('draftMapa');
                 const draftModo = document.getElementById('draftModo');
+                const draftMapa = document.getElementById('draftMapa');
+                const selMapa = document.getElementById('filtroMapa');
 
-                // Mapeamento simulado de modos comuns do Brawl com base nos dados
-                const modosFixos = ['Bounty', 'Pique-Gema', 'Fute-Brawl', 'Heist', 'Hot Zone', 'Knockout', 'Brawl Ball'];
-                modosFixos.forEach(mod => {
-                    const opt = document.createElement('option'); opt.value = mod; opt.textContent = mod;
-                    draftModo.appendChild(opt);
-                });
+                draftModo.innerHTML = '<option value="">Selecione o Modo...</option>';
 
-                // Popular mapas por modo (para o draft)
-                const draftMapas = document.getElementById('draftMapa');
-                draftMapas.innerHTML = '';
-                const modosComMapas = Object.keys(mapaPorModo);
-                if (modosComMapas.length > 0) {
-                    modosComMapas.forEach(modo => {
-                        const opt = document.createElement('option'); opt.value = modo; opt.textContent = modo;
+                if (dadosGlobais.mapasPorModo) {
+                    Object.keys(dadosGlobais.mapasPorModo).forEach(modo => {
+                        const opt = document.createElement('option');
+                        opt.value = modo; opt.textContent = modo;
                         draftModo.appendChild(opt);
-                        const mapasDoModo = mapaPorModo[modo];
-                        mapasDoModo.forEach(mapa => {
-                            const optMapa = document.createElement('option'); optMapa.value = mapa; optMapa.textContent = mapa;
-                            draftMapa.appendChild(optMapa);
-                        });
                     });
-                } else {
-                    // Fallback: apenas mapas gerais
+                }
+
+                // Popular mapas gerais
+                if (dadosGlobais.mapas) {
                     dadosGlobais.mapas.forEach(m => {
                         const opt = document.createElement('option'); opt.value = m; opt.textContent = m;
-                        draftMapa.appendChild(opt);
+                        selMapa.appendChild(opt.cloneNode(true));
                     });
                 }
 
