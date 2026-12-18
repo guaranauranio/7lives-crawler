@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>7Lives — Stats de Brawlers (Ranked 3v3)</title>
+<style>
+    :root {
+        --bg: #0f1220;
+        --card: #1a1e33;
+        --border: #2a2f4a;
+        --text: #e6e9f5;
+        --muted: #8b91b5;
+        --accent: #6c8cff;
+        --good: #4ade80;
+        --bad: #f87171;
+    }
+    * { box-sizing: border-box; }
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', system-ui, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+        padding: 24px 16px;
+    }
+    .container { max-width: 900px; margin: 0 auto; }
+    h1 { font-size: 1.5rem; margin: 0 0 4px; }
+    .sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 20px; }
+    .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        overflow: hidden;
+    }
+    .controls {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        flex-wrap: wrap;
+        padding: 14px 16px;
+        border-bottom: 1px solid var(--border);
+    }
+    .controls label { font-size: 0.85rem; color: var(--muted); }
+    select {
+        background: var(--bg);
+        color: var(--text);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 6px 10px;
+        font-size: 0.9rem;
+    }
+    input[type="text"] {
+        background: var(--bg);
+        color: var(--text);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 6px 10px;
+        font-size: 0.9rem;
+        width: 160px;
+    }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 10px 14px; text-align: left; font-size: 0.92rem; }
+    th {
+        cursor: pointer;
+        user-select: none;
+        color: var(--muted);
+        border-bottom: 2px solid var(--border);
+        white-space: nowrap;
+    }
+    th:hover { color: var(--text); }
+    th.active { color: var(--accent); }
+    th .seta { font-size: 0.7rem; margin-left: 3px; }
+    tbody tr { border-bottom: 1px solid var(--border); }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: rgba(108, 140, 255, 0.06); }
+    .wr { font-weight: 600; }
+    .wr-alta { color: var(--good); }
+    .wr-baixa { color: var(--bad); }
+    .barra {
+        display: inline-block;
+        height: 6px;
+        border-radius: 3px;
+        background: var(--accent);
+        vertical-align: middle;
+        margin-left: 8px;
+        opacity: 0.6;
+    }
+    .status { color: var(--muted); font-size: 0.8rem; padding: 10px 16px; }
+    .erro {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 24px;
+        text-align: center;
+        color: var(--muted);
+    }
+    @media (max-width: 600px) {
+        th, td { padding: 8px 8px; font-size: 0.8rem; }
+        .barra { display: none; }
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    <h1>📊 7Lives — Winrate de Brawlers</h1>
+    <div class="sub">Partidas Ranked 3v3 coletadas automaticamente (últimos 30 dias)</div>
+
+    <div class="card" id="card">
+        <div class="controls">
+            <label>Ordenar por:</label>
+            <select id="ordem">
+                <option value="winrate">Winrate</option>
+                <option value="total">Partidas jogadas</option>
+            </select>
+            <label>Direção:</label>
+            <select id="direcao">
+                <option value="desc">Maior primeiro</option>
+                <option value="asc">Menor primeiro</option>
+            </select>
+            <input type="text" id="busca" placeholder="Filtrar brawler...">
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th data-chave="brawler">Brawler<span class="seta"></span></th>
+                    <th data-chave="winrate">Winrate<span class="seta"></span></th>
+                    <th data-chave="total">Partidas<span class="seta"></span></th>
+                    <th data-chave="vitorias">V/D/E<span class="seta"></span></th>
+                    <th data-chave="starRate">Star Player<span class="seta"></span></th>
+                </tr>
+            </thead>
+            <tbody id="tbody">
+                <tr><td colspan="5" style="text-align:center;color:var(--muted);">Carregando...</td></tr>
+            </tbody>
+        </table>
+        <div class="status" id="status"></div>
+    </div>
+</div>
+
+<script>
+let dados = null;
+let ordenacao = { coluna: 'winrate', dir: 'desc' };
+
+function fmt(n, casas = 1) { return Number(n).toFixed(casas); }
+
+function render() {
+    if (!dados) return;
+    const busca = document.getElementById('busca').value.trim().toLowerCase();
+    let lista = dados.brawlers.filter(b => !busca || b.brawler.toLowerCase().includes(busca));
+
+    const { coluna, dir } = ordenacao;
+    lista.sort((a, b) => {
+        let va = a[coluna], vb = b[coluna];
+        if (typeof va === 'string') {
+            va = va.toLowerCase(); vb = (vb || '').toLowerCase();
+            return dir === 'asc' ? va.localeCompare(vb) : vb.localeCompare(va);
+        }
+        va = Number(va) || 0; vb = Number(vb) || 0;
+        return dir === 'asc' ? va - vb : vb - va;
+    });
+
+    const maxWr = Math.max(...lista.map(b => b.winrate || 0), 100);
+    const tbody = document.getElementById('tbody');
+    if (!lista.length) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--muted);">Nenhum brawler encontrado.</td></tr>';
+    } else {
+        tbody.innerHTML = lista.map(b => {
+            const wrClass = b.winrate >= 55 ? 'wr-alta' : b.winrate <= 45 ? 'wr-baixa' : '';
+            const largura = Math.round((b.winrate / maxWr) * 60);
+            return `<tr>
+                <td><strong>${b.brawler}</strong></td>
+                <td class="wr ${wrClass}">${fmt(b.winrate)}%<span class="barra" style="width:${largura}px"></span></td>
+                <td>${b.total}</td>
+                <td>${b.vitorias}/${b.derrotas}/${b.empates || 0}</td>
+                <td>${fmt(b.starRate || 0)}%</td>
+            </tr>`;
+        }).join('');
+    }
+
+    document.querySelectorAll('th').forEach(th => {
+        th.classList.toggle('active', th.dataset.chave === coluna);
+        const seta = th.querySelector('.seta');
+        seta.textContent = th.dataset.chave === coluna ? (dir === 'asc' ? '▲' : '▼') : '';
+    });
+}
+
+function atualizarTitulo() {
+    const el = document.getElementById('ordem');
+    const dir = document.getElementById('direcao');
+    ordenacao = { coluna: el.value, dir: dir.value };
+    render();
+}
+
+async function carregar() {
+    const status = document.getElementById('status');
+    try {
+        const res = await fetch('stats.json', { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        dados = await res.json();
+        atualizarTitulo();
+        const quando = new Date(dados.geradoEm).toLocaleString('pt-BR');
+        status.textContent = `Última atualização: ${quando} • ${dados.totalPartidas} partidas analisadas`;
+    } catch (err) {
+        document.getElementById('card').outerHTML =
+            `<div class="erro">⚠️ Não foi possível carregar os dados (${err.message}).<br>Tente recarregar a página em alguns minutos.</div>`;
+    }
+}
+
+document.getElementById('ordem').addEventListener('change', atualizarTitulo);
+document.getElementById('direcao').addEventListener('change', atualizarTitulo);
+document.getElementById('busca').addEventListener('input', render);
+document.querySelectorAll('th').forEach(th => {
+    th.addEventListener('click', () => {
+        const chave = th.dataset.chave;
+        if (ordenacao.coluna === chave) {
+            ordenacao.dir = ordenacao.dir === 'asc' ? 'desc' : 'asc';
+        } else {
+            ordenacao = { coluna: chave, dir: 'desc' };
+        }
+        // Sincroniza o dropdown
+        const el = document.getElementById('ordem');
+        const dir = document.getElementById('direcao');
+        if (chave === 'winrate' || chave === 'total') {
+            el.value = chave;
+            dir.value = ordenacao.dir;
+        }
+        render();
+    });
+});
+
+carregar();
+setInterval(carregar, 5 * 60 * 1000); // re-carrega a cada 5 min
+</script>
+</body>
+</html>
