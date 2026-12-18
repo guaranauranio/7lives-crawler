@@ -9,6 +9,7 @@
         :root {
             --bg: #0f172a; --card-bg: #1e293b; --primary: #38bdf8; --text: #f8fafc;
             --text-muted: #94a3b8; --border: #334155; --win: #4ade80; --loss: #f87171;
+            --accent: #0284c7;
         }
         @keyframes rgb-text {
             0% { color: #ff0000; } 33% { color: #00ff00; } 66% { color: #0000ff; } 100% { color: #ff0000; }
@@ -19,58 +20,166 @@
         .container { max-width: 1400px; margin: 0 auto; }
         h1 { font-size: 2.2rem; margin-bottom: 0.5rem; color: var(--primary); display: flex; align-items: center; gap: 12px; }
         h2 { font-size: 1.3rem; color: var(--primary); border-bottom: 2px solid var(--border); padding-bottom: 10px; margin-top: 0; }
-        .card { background: var(--card-bg); padding: 20px; border-radius: 14px; margin-bottom: 24px; border: 1px solid rgba(255,255,255,0.05); }
+        p.subtitle { color: var(--text-muted); margin-bottom: 1.5rem; }
+
+        .card { background: var(--card-bg); padding: 20px; border-radius: 14px; margin-bottom: 24px; border: 1px solid rgba(255,255,255,0.05); box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); }
+        .tabs { display: flex; gap: 10px; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+        .tab-btn { background: none; border: none; color: var(--text-muted); font-size: 1rem; font-weight: 600; cursor: pointer; padding: 8px 16px; border-radius: 8px; transition: 0.2s; }
+        .tab-btn.active { color: var(--primary); background: rgba(56, 189, 248, 0.1); }
+
         .filtros { display: flex; gap: 14px; flex-wrap: wrap; align-items: flex-end; }
         .filtros label { color: var(--text-muted); font-size: 0.8rem; font-weight: 600; display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 180px; }
         .filtros select, .filtros input { background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 9px 12px; font-size: 0.88rem; outline: none; }
+        .filtros select:focus, .filtros input:focus { border-color: var(--primary); }
+        .filtros .hint { color: var(--primary); font-size: 0.85rem; font-weight: 600; margin-left: auto; align-self: center; padding-top: 10px; }
+
         .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(500px, 1fr)); gap: 20px; }
+
+        .table-container { max-height: 480px; overflow-y: auto; border: 1px solid var(--border); border-radius: 8px; }
         table { width: 100%; border-collapse: collapse; }
         th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--border); }
-        th { background: rgba(15, 23, 42, 0.9); color: var(--primary); font-size: 0.78rem; text-transform: uppercase; cursor: pointer; position: sticky; top: 0; }
+        th { background: rgba(15, 23, 42, 0.9); color: var(--primary); font-size: 0.78rem; text-transform: uppercase; cursor: pointer; position: sticky; top: 0; z-index: 10; user-select: none; }
+        th:hover { background: rgba(56, 189, 248, 0.15); }
+        tr:hover td { background: rgba(255,255,255,0.03); }
+
         .win { color: var(--win); font-weight: 700; }
         .loss { color: var(--loss); font-weight: 700; }
+        .badge { background: var(--accent); color: white; padding: 3px 8px; border-radius: 6px; font-size: 0.75rem; font-weight: 600; margin-right: 3px; }
+
+        /* Estilos da Calculadora de Draft */
+        .draft-container { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+        .draft-side { background: rgba(15, 23, 42, 0.3); padding: 15px; border-radius: 12px; border: 1px solid var(--border); }
+        .draft-slot { background: var(--bg); padding: 10px; border-radius: 8px; margin-bottom: 10px; border: 1px dashed var(--border); display: flex; flex-direction: column; min-height: 60px; font-weight: 600; }
+        .draft-slot.filled { border-style: solid; border-color: var(--primary); }
+        .draft-label { font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; margin-bottom: 4px; display: block; }
+        .pick-selector { width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 6px; margin-top: 2px; outline: none; }
+        .suggestion-card { background: var(--card-bg); padding: 10px; border-radius: 8px; margin-bottom: 8px; border-left: 4px solid var(--primary); display: flex; justify-content: space-between; align-items: center; }
+        .suggestion-wr { font-weight: bold; font-size: 1.1rem; }
+        canvas { width: 100% !important; height: auto !important; max-height: 320px; }
     </style>
 </head>
 <body>
     <div class="container">
-        <h1>📊 7Lives — Dashboard</h1>
-        <div class="card">
-            <h2>🔎 Filtros</h2>
-            <div class="filtros">
-                <label>Rank / Elo
-                    <select id="filtroTier">
-                        <option value="">Todos (Lendário+)</option>
-                        <option value="Lendário I">Lendário I</option><option value="Lendário II">Lendário II</option>
-                        <option value="Lendário III">Lendário III</option><option value="Mestre I">Mestre I</option>
-                        <option value="Mestre II">Mestre II</option><option value="Mestre III">Mestre III</option>
-                        <option value="Pro">Pro</option>
-                    </select>
-                </label>
-                <label>Mapa
-                    <select id="filtroMapa"><option value="">Todos os mapas</option></select>
-                </label>
-                <label>Pesquisar Brawler
-                    <input type="text" id="filtroBusca" placeholder="Ex: Mortis...">
-                </label>
+        <h1>📊 7Lives — Dashboard Elite</h1>
+        <p class="subtitle">Estatísticas atualizadas em tempo real do meta ranqueado.</p>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('meta')">Análise Meta</button>
+            <button class="tab-btn" onclick="switchTab('draft')">Calculadora de Draft</button>
+        </div>
+
+        <!-- ABA ANÁLISE META -->
+        <div id="tab-meta">
+            <div class="card">
+                <h2>🔎 Filtros Inteligentes & Pesquisa</h2>
+                <div class="filtros">
+                    <label>Rank / Elo
+                        <select id="filtroTier">
+                            <option value="">Todos (Lendário+)</option>
+                            <option value="Lendário I">Lendário I</option><option value="Lendário II">Lendário II</option>
+                            <option value="Lendário III">Lendário III</option><option value="Mestre I">Mestre I</option>
+                            <option value="Mestre II">Mestre II</option><option value="Mestre III">Mestre III</option>
+                            <option value="Pro">Pro</option>
+                        </select>
+                    </label>
+                    <label>Mapa
+                        <select id="filtroMapa"><option value="">Todos os mapas</option></select>
+                    </label>
+                    <label>Pesquisar Brawler
+                        <input type="text" id="filtroBusca" placeholder="Ex: Mortis, Piper...">
+                    </label>
+                    <span class="hint" id="filtroInfo">-- brawlers</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>📈 Desempenho Global de Brawlers (Winrate %)</h2>
+                <canvas id="brawlerChart"></canvas>
+            </div>
+
+            <div class="grid">
+                <div class="card">
+                    <h2>🏆 Estatísticas por Brawler</h2>
+                    <p style="color:var(--text-muted); font-size: 0.8rem; margin-bottom: 12px;">Clique nos cabeçalhos para ordenar.</p>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th onclick="ordenarBrawlers('brawler')">Brawler ⇕</th>
+                                    <th onclick="ordenarBrawlers('total')">Partidas ⇕</th>
+                                    <th onclick="ordenarBrawlers('winrate')">Winrate ⇕</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbodyBrawlers"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2>⭐ Melhores Composições (Trios)</h2>
+                    <p style="color:var(--text-muted); font-size: 0.8rem; margin-bottom: 12px;">Trios com maior taxa de vitória.</p>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Composição</th>
+                                    <th>Partidas</th>
+                                    <th>Winrate</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbodyComps"></tbody>
+                        </table>
+                    </div>
+                </div>
             </div>
         </div>
-        <div class="card">
-            <h2>📈 Desempenho Global</h2>
-            <div style="height: 300px;"><canvas id="brawlerChart"></canvas></div>
-        </div>
-        <div class="card">
-            <h2>🏆 Estatísticas por Brawler</h2>
-            <table>
-                <thead><tr><th>Brawler</th><th>Partidas</th><th>Winrate</th></tr></thead>
-                <tbody id="tbodyBrawlers"></tbody>
-            </table>
+
+        <!-- ABA CALCULADORA DE DRAFT -->
+        <div id="tab-draft" style="display:none;">
+            <div class="card">
+                <h2>🛠️ Simulador de Draft (1-4-5 vs 2-3-6)</h2>
+                <p class="subtitle">Insira o mapa, bans e os picks na ordem correta para ver as melhores sugestões em tempo real.</p>
+
+                <div class="draft-container">
+                    <div class="draft-side">
+                        <h3>Time A (Picks 1, 4, 5)</h3>
+                        <div class="draft-slot"><span class="draft-label">Pick 1 (FIRST PICK)</span><select id="pick1" class="pick-selector" onchange="updateDraft()"><option value="">Selecione...</option></select></div>
+                        <div class="draft-slot"><span class="draft-label">Pick 4</span><select id="pick4" class="pick-selector" onchange="updateDraft()"><option value="">Selecione...</option></select></div>
+                        <div class="draft-slot"><span class="draft-label">Pick 5</span><select id="pick5" class="pick-selector" onchange="updateDraft()"><option value="">Selecione...</option></select></div>
+                    </div>
+
+                    <div class="draft-side">
+                        <h3>Contexto & Bans</h3>
+                        <label style="color:var(--text-muted); font-size:0.8rem;">Mapa da Partida
+                            <select id="draftMapa" class="pick-selector" onchange="updateDraft()"><option value="">Selecione o Mapa...</option></select>
+                        </label>
+                        <hr style="border-color:var(--border); margin: 15px 0;">
+                        <span class="draft-label">Banimentos</span>
+                        <div id="ban-slots"></div>
+                    </div>
+
+                    <div class="draft-side">
+                        <h3>Time B (Picks 2, 3, 6)</h3>
+                        <div class="draft-slot"><span class="draft-label">Pick 2</span><select id="pick2" class="pick-selector" onchange="updateDraft()"><option value="">Selecione...</option></select></div>
+                        <div class="draft-slot"><span class="draft-label">Pick 3</span><select id="pick3" class="pick-selector" onchange="updateDraft()"><option value="">Selecione...</option></select></div>
+                        <div class="draft-slot"><span class="draft-label">Pick 6 (LAST PICK)</span><select id="pick6" class="pick-selector" onchange="updateDraft()"><option value="">Selecione...</option></select></div>
+                    </div>
+                </div>
+
+                <div class="card" style="margin-top:20px; background: rgba(15,23,42,0.6);">
+                    <h2>💡 Sugestões Ideais para o Próximo Pick</h2>
+                    <div id="sugestoes-lista">Selecione os brawlers acima para ver as recomendações baseadas em matchups...</div>
+                </div>
+            </div>
         </div>
     </div>
+
     <script>
         let dadosGlobais = null;
         let chartInstance = null;
+        let sortColuna = 'winrate';
+        let sortDirecao = 'desc';
 
-        // Função de cor corrigida com classe prioritária
         function getWRClass(wr) {
             if (wr > 55) return 'godly-text';
             if (wr >= 45) return 'win';
@@ -78,19 +187,61 @@
         }
 
         async function carregarDados() {
-            const res = await fetch('stats.json', { cache: 'no-store' });
-            dadosGlobais = await res.json();
-            const selMapa = document.getElementById('filtroMapa');
-            dadosGlobais.mapas?.forEach(m => {
-                const opt = document.createElement('option'); opt.value = m; opt.textContent = m; selMapa.appendChild(opt);
-            });
+            try {
+                const res = await fetch('stats.json', { cache: 'no-store' });
+                dadosGlobais = await res.json();
+
+                const selMapa = document.getElementById('filtroMapa');
+                const draftMapa = document.getElementById('draftMapa');
+                if (dadosGlobais.mapas) {
+                    dadosGlobais.mapas.forEach(m => {
+                        const opt = document.createElement('option'); opt.value = m; opt.textContent = m;
+                        selMapa.appendChild(opt.cloneNode(true));
+                        draftMapa.appendChild(opt);
+                    });
+                }
+
+                // Popular seletores de draft
+                const brawlersNomes = (dadosGlobais.brawlers || []).map(b => b.brawler).sort();
+                ['pick1', 'pick2', 'pick3', 'pick4', 'pick5', 'pick6'].forEach(id => {
+                    const sel = document.getElementById(id);
+                    brawlersNomes.forEach(n => {
+                        const opt = document.createElement('option'); opt.value = n; opt.textContent = n;
+                        sel.appendChild(opt);
+                    });
+                });
+
+                // Criar slots de ban
+                const banDiv = document.getElementById('ban-slots');
+                for (let i = 1; i <= 6; i++) {
+                    const sel = document.createElement('select'); sel.className = 'pick-selector'; sel.onchange = updateDraft;
+                    sel.style.marginBottom = '6px';
+                    sel.innerHTML = '<option value="">Ban ' + i + '</option>';
+                    brawlersNomes.forEach(n => { sel.innerHTML += `<option value="${n}">${n}</option>`; });
+                    banDiv.appendChild(sel);
+                }
+
+                aplicarFiltros();
+            } catch (err) { console.error("Erro ao carregar:", err); }
+        }
+
+        function switchTab(tab) {
+            document.getElementById('tab-meta').style.display = tab === 'meta' ? 'block' : 'none';
+            document.getElementById('tab-draft').style.display = tab === 'draft' ? 'block' : 'none';
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.textContent.toLowerCase().includes(tab === 'meta' ? 'análise' : 'draft')));
+        }
+
+        function ordenarBrawlers(col) {
+            if (sortColuna === col) sortDirecao = sortDirecao === 'asc' ? 'desc' : 'asc';
+            else { sortColuna = col; sortDirecao = 'desc'; }
             aplicarFiltros();
         }
 
         function aplicarFiltros() {
+            if (!dadosGlobais) return;
             const tier = document.getElementById('filtroTier').value;
             const mapa = document.getElementById('filtroMapa').value;
-            const busca = document.getElementById('filtroBusca').value.toLowerCase();
+            const busca = document.getElementById('filtroBusca').value.trim().toLowerCase();
 
             let lista = [...(dadosGlobais.brawlers || [])];
 
@@ -104,8 +255,15 @@
             }
             if (busca) lista = lista.filter(b => b.brawler.toLowerCase().includes(busca));
 
-            lista.sort((a,b) => b.winrate - a.winrate);
+            lista.sort((a, b) => {
+                let va = a[sortColuna], vb = b[sortColuna];
+                if (typeof va === 'string') { va = va.toLowerCase(); vb = vb.toLowerCase(); }
+                if (va < vb) return sortDirecao === 'asc' ? -1 : 1;
+                if (va > vb) return sortDirecao === 'asc' ? 1 : -1;
+                return 0;
+            });
 
+            document.getElementById('filtroInfo').textContent = `${lista.length} brawlers`;
             document.getElementById('tbodyBrawlers').innerHTML = lista.map(b => `
                 <tr>
                     <td><b>${b.brawler}</b></td>
@@ -114,7 +272,46 @@
                 </tr>
             `).join('');
 
-            renderizarGrafico(lista.slice(0, 40));
+            const comps = dadosGlobais.comps || [];
+            document.getElementById('tbodyComps').innerHTML = comps.slice(0, 50).map(c => `
+                <tr>
+                    <td>${(c.trio || []).map(b => `<span class="badge">${b}</span>`).join('')}</td>
+                    <td>${c.total}</td>
+                    <td class="${getWRClass(c.winrate)}">${c.winrate}%</td>
+                </tr>
+            `).join('');
+
+            renderizarGrafico(lista.slice(0, 45));
+        }
+
+        function updateDraft() {
+            if (!dadosGlobais) return;
+            const mapa = document.getElementById('draftMapa').value;
+            const ocupados = new Set([
+                document.getElementById('pick1').value, document.getElementById('pick2').value,
+                document.getElementById('pick3').value, document.getElementById('pick4').value,
+                document.getElementById('pick5').value, document.getElementById('pick6').value,
+                ...Array.from(document.querySelectorAll('#ban-slots select')).map(s => s.value)
+            ].filter(Boolean));
+
+            const scores = {};
+            dadosGlobais.brawlers.forEach(b => {
+                if (ocupados.has(b.brawler)) return;
+                let score = b.winrate;
+                if (mapa && dadosGlobais.brawlersByMap?.[mapa]) {
+                    const bm = dadosGlobais.brawlersByMap[mapa].find(x => x.brawler === b.brawler);
+                    if (bm) score += (bm.winrate - 50) * 0.4;
+                }
+                scores[b.brawler] = score;
+            });
+
+            const top = Object.entries(scores).sort((a,b) => b[1] - a[1]).slice(0, 6);
+            document.getElementById('sugestoes-lista').innerHTML = top.length ? top.map(([nome, sc]) => `
+                <div class="suggestion-card">
+                    <span><b>${nome}</b> (Score Sugestão: ${sc.toFixed(1)})</span>
+                    <span class="suggestion-wr ${getWRClass(sc)}">${sc.toFixed(0)}%</span>
+                </div>
+            `).join('') : '<i>Nenhum brawler disponível com os filtros atuais.</i>';
         }
 
         function renderizarGrafico(topLista) {
@@ -126,10 +323,11 @@
                     labels: topLista.map(b => b.brawler),
                     datasets: [{
                         data: topLista.map(b => b.winrate),
-                        backgroundColor: topLista.map(b => b.winrate > 55 ? '#a855f7' : b.winrate >= 45 ? '#4ade80' : '#f87171')
+                        backgroundColor: topLista.map(b => b.winrate > 55 ? '#a855f7' : b.winrate >= 45 ? '#4ade80' : '#f87171'),
+                        borderRadius: 4
                     }]
                 },
-                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { min: 0, max: 100 }, x: { ticks: { font: { size: 9 }, maxRotation: 45 } } } }
             });
         }
 
