@@ -303,23 +303,91 @@
             aplicarFiltros();
         }
 
+        // Nome do rank no filtro -> tier numérico (player.rankedRank)
+        const RANK_TIER = {
+            'Lendário I': 16, 'Lendário II': 17, 'Lendário III': 18,
+            'Mestre I': 19, 'Mestre II': 20, 'Mestre III': 21, 'Pro': 22
+        };
+
+        const arred1 = n => Number(n.toFixed(1));
+
+        // Recalcula brawlers, composições e nº de partidas para o rank + mapa escolhidos.
+        // Mesma regra do bot: winrate = vitórias / partidas (empate conta como partida sem vitória);
+        // composição = trio de um lado, só entra com >= 2 partidas.
+        function calcularStats(tier, mapa) {
+            const c = dadosGlobais.partidasCompactas;
+            if (c) {
+                const tierNum = tier ? RANK_TIER[tier] : null;
+                const mapaIdx = mapa ? c.mapas.indexOf(mapa) : null;
+                const brw = {}, trios = {};
+                let partidas = 0;
+
+                for (const r of c.dados) {
+                    if (tierNum !== null && r[0] !== tierNum) continue;
+                    if (mapaIdx !== null && r[1] !== mapaIdx) continue;
+                    partidas++;
+                    const venc = r[2];
+                    for (let lado = 0; lado < 2; lado++) {
+                        const idx = lado === 0 ? [r[3], r[4], r[5]] : [r[6], r[7], r[8]];
+                        const venceu = venc === lado;
+                        for (const i of idx) {
+                            const nome = c.brawlers[i];
+                            const o = brw[nome] || (brw[nome] = { brawler: nome, total: 0, vitorias: 0 });
+                            o.total++;
+                            if (venceu) o.vitorias++;
+                        }
+                        const trio = idx.map(i => c.brawlers[i]).sort();
+                        const chave = trio.join(' + ');
+                        const t = trios[chave] || (trios[chave] = { trio, total: 0, vitorias: 0 });
+                        t.total++;
+                        if (venceu) t.vitorias++;
+                    }
+                }
+
+                const lista = Object.values(brw).map(o => ({ ...o, winrate: arred1(o.vitorias / o.total * 100) }));
+                const compsTodas = Object.values(trios).filter(t => t.total >= 2)
+                    .map(t => ({ ...t, winrate: arred1(t.vitorias / t.total * 100) }))
+                    .sort((x, y) => y.winrate - x.winrate || y.total - x.total);
+                return { lista, comps: compsTodas.slice(0, 50), compsTotal: compsTodas.length, partidas };
+            }
+
+            // ---- Fallback: stats.json antigo (sem partidasCompactas) ----
+            let lista = (tier && dadosGlobais.brawlersByRank?.[tier])
+                ? dadosGlobais.brawlersByRank[tier].map(b => ({ ...b }))
+                : [...(dadosGlobais.brawlers || [])];
+            if (mapa && dadosGlobais.brawlersByMap?.[mapa]) {
+                const nomes = new Set(dadosGlobais.brawlersByMap[mapa].map(b => b.brawler.toUpperCase()));
+                lista = lista.filter(b => nomes.has(b.brawler.toUpperCase()));
+            }
+            const cr = tier && dadosGlobais.compsByRank?.[tier];
+            let partidas = dadosGlobais.totalPartidas || 0;
+            if (tier) {
+                partidas = dadosGlobais.partidasByRank && tier in dadosGlobais.partidasByRank
+                    ? dadosGlobais.partidasByRank[tier]
+                    : Math.round((dadosGlobais.brawlersByRank?.[tier] || []).reduce((n, b) => n + b.total, 0) / 6);
+            }
+            return {
+                lista,
+                comps: cr ? cr.top : (dadosGlobais.comps || []),
+                compsTotal: cr ? cr.total : (dadosGlobais.totalCompositions || (dadosGlobais.comps || []).length),
+                partidas
+            };
+        }
+
         function aplicarFiltros() {
             if (!dadosGlobais) return;
             const tier = document.getElementById('filtroTier').value;
             const mapa = document.getElementById('filtroMapa').value;
             const busca = document.getElementById('filtroBusca').value.trim().toLowerCase();
 
-            let lista = [...(dadosGlobais.brawlers || [])];
+            // Tudo (cards, brawlers, composições e gráfico) é recalculado só com as partidas do rank/mapa escolhidos
+            const { lista: base, comps, compsTotal, partidas } = calcularStats(tier, mapa);
 
-            if (tier && dadosGlobais.brawlersByRank?.[tier]) {
-                const nomes = new Set(dadosGlobais.brawlersByRank[tier].map(b => b.brawler.toUpperCase()));
-                lista = lista.filter(b => nomes.has(b.brawler.toUpperCase()));
-            }
-            if (mapa && dadosGlobais.brawlersByMap?.[mapa]) {
-                const nomes = new Set(dadosGlobais.brawlersByMap[mapa].map(b => b.brawler.toUpperCase()));
-                lista = lista.filter(b => nomes.has(b.brawler.toUpperCase()));
-            }
-            if (busca) lista = lista.filter(b => b.brawler.toLowerCase().includes(busca));
+            document.getElementById('statPartidas').textContent = partidas;
+            document.getElementById('statBrawlers').textContent = base.length;
+            document.getElementById('statComps').textContent = compsTotal;
+
+            let lista = busca ? base.filter(b => b.brawler.toLowerCase().includes(busca)) : [...base];
 
             lista.sort((a, b) => {
                 let va = a[sortColuna], vb = b[sortColuna];
@@ -330,22 +398,28 @@
             });
 
             document.getElementById('filtroInfo').textContent = `${lista.length} brawlers`;
-            document.getElementById('tbodyBrawlers').innerHTML = lista.map(b => `
+
+            const filtrosAtivos = [tier, mapa].filter(Boolean).join(' · ');
+            const semPartidas = partidas === 0 && filtrosAtivos;
+            const msgVazio = texto =>
+                `<tr><td colspan="3" style="text-align:center; color:var(--text-muted); padding:24px;">${texto}</td></tr>`;
+            const textoSemPartidas = `Nenhuma partida coletada para <b>${filtrosAtivos}</b> ainda.`;
+
+            document.getElementById('tbodyBrawlers').innerHTML = lista.length ? lista.map(b => `
                 <tr>
                     <td><b>${b.brawler}</b></td>
                     <td>${b.total}</td>
                     <td class="${getWRClass(b.winrate)}">${b.winrate}%</td>
                 </tr>
-            `).join('');
+            `).join('') : msgVazio(semPartidas ? textoSemPartidas : 'Nenhum brawler encontrado com esses filtros.');
 
-            const comps = dadosGlobais.comps || [];
-            document.getElementById('tbodyComps').innerHTML = comps.slice(0, 50).map(c => `
+            document.getElementById('tbodyComps').innerHTML = comps.length ? comps.slice(0, 50).map(c => `
                 <tr>
                     <td>${(c.trio || []).map(b => `<span class="badge">${b}</span>`).join('')}</td>
                     <td>${c.total}</td>
                     <td class="${getWRClass(c.winrate)}">${c.winrate}%</td>
                 </tr>
-            `).join('');
+            `).join('') : msgVazio(semPartidas ? textoSemPartidas : 'Ainda sem composições com partidas suficientes com esses filtros.');
 
             renderizarGrafico(lista.slice(0, 45));
         }
